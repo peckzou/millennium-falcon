@@ -44,7 +44,7 @@ body[data-mode=model] h1{font-size:clamp(30px,3.32vw,66px);letter-spacing:.12em;
 <div class="flight" id="score"></div>
 <div class="row">
 <button id="systems" title="全船系统 G" aria-label="全船系统 G" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 6h6m4 0h8M3 12h12m4 0h2M3 18h3m4 0h11"/><circle cx="11" cy="6" r="2"/><circle cx="17" cy="12" r="2"/><circle cx="8" cy="18" r="2"/></svg><span>全船系统 G</span></button>
-<button class="flight" id="jump">跃迁<kbd>J</kbd></button><button class="flight" id="focus">控制台 B</button><button class="flight" id="view">驾驶舱</button><button class="flight" id="pause" title="暂停">Ⅱ</button>
+<button class="flight" id="jump">跃迁<kbd>J</kbd></button><button class="flight" id="gun">射击台 T</button><button class="flight" id="focus">控制台 B</button><button class="flight" id="view">驾驶舱</button><button class="flight" id="pause" title="暂停">Ⅱ</button>
 <button class="lounge" id="home">返回船体</button><button id="clean" title="隐藏界面 H"><svg viewBox="0 0 24 24"><path d="M2 12Q12-2 22 12Q12 26 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button><button id="sound" title="音效"><svg viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3Z"/><path d="M16 8q4 4 0 8m3-11q7 7 0 14"/></svg></button>
 <button id="help" title="操作指南"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4.5 2.6Q12 12 12 14m0 2.5v.1"/></svg></button>
 <button id="full" title="全屏"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
@@ -88,6 +88,38 @@ body.console main>*:not(#controls),body.console #hud{display:none!important}
 </style>
 <button class="lounge" id="pilot">查看飞行员　V</button>
 <button class="lounge" id="device" hidden>操作设备　R</button>
+<button id="sitGun" class="lounge" hidden>入座射击　T</button>
+<div class="flight" id="gunKeys"><button>连发</button><button>辅助</button><button>放大</button><button>回中</button></div>
+<style>
+#gun,#sitGun{color:#ffdaa0;border-color:#c28848}
+#sitGun{position:absolute;bottom:14%;left:4%}
+#gunKeys,.gunnery #view,.macro #sitGun{display:none}
+body[data-mode=fly] header button{white-space:nowrap}
+@media(max-width:1050px){
+body[data-mode=fly] #full,body[data-mode=fly] #sound{display:none}
+body[data-mode=fly] header{left:2%;right:2%}
+body[data-mode=fly] header .row{gap:5px}
+body[data-mode=fly] header button{height:36px;padding:0 7px;font-size:12px;min-width:32px}
+}
+@media(max-width:720px){
+body[data-mode=fly] #score{position:absolute;top:43px;left:3px}
+body[data-mode=fly] header .row{width:100%;justify-content:flex-end;gap:4px}
+body[data-mode=fly] #clean{display:none}
+body[data-mode=fly] #feedback{font-size:12px;top:calc(5% + 68px);padding:6px}
+}
+@media(max-width:425px){
+body[data-mode=fly] header button{min-width:26px;padding:0 4px;letter-spacing:0;gap:2px;font-size:11px}
+body[data-mode=fly] #systems{min-width:24px}
+body[data-mode=fly] #view,body[data-mode=fly] #focus{font-size:11px}
+}
+@media(max-aspect-ratio:14/10),(max-width:950px){
+.gunnery #gunKeys{position:absolute;top:calc(5% + 42px);display:flex;gap:4px;right:2%}
+#gunKeys button{font-size:12px;padding:0 7px;border-radius:5px;height:32px;background:#151f25e6;min-width:44px}
+}
+@media(max-width:550px){
+.gunnery #feedback{top:calc(5% + 83px)!important}
+}
+</style>
 <div id="feedback" hidden></div>
 <div id="controls" hidden>
 <div id="panelTitle">驾驶台</div>
@@ -126,7 +158,7 @@ body.console main>*:not(#controls),body.console #hud{display:none!important}
 <p>当前位置　<strong id="here"></strong>　·　选择区域自动行走，移动或拖动画面即可接管。</p>
 <div id="deckLayout"><canvas id="deckChart" width="720" height="720"></canvas><div id="places"></div></div>
 </dialog>
-<dialog id="manual"><button id="close">×</button><h2>查看细节</h2>拖动旋转完整船体，滚轮缩放，按住右键或 Shift 拖动平移。数字 1 至 6 或「切换机位」查看局部，双击或按 0 恢复全景。H 键隐藏或恢复界面。近景按 Esc 回到角色。<h2>全船系统　G</h2>机务车 K-07 会自行巡逻。点击小车或用「机务车」切换跟随、待命和巡逻。按 G 调整通风、照明、电台、舱门和外壳设备。按 Esc 收起面板。「系统巡检」逐个读取开关状态。<h2>步行探索</h2>按 M 打开甲板导航，可选舱室或环廊巡游。上下层通过中央竖井换层。拖动环顾，使用摇杆或 WASD 行走。Q / E 转向，C 切换人称。按 V 查看飞行员，拖动旋转，滚轮放大。再次按 V 回到原地。靠近棋桌或舱内设备时，按 R 操作。点击门边发光按键可保持单门开启。在前部货梯可升降托盘，登船坡道可切换双向引导灯。进入货舱可打开工具箱，在气闸和逃生舱可启动气密自检。抵达驾驶座后按 B 查看仪表。按 F 自动走向驾驶舱，到达后再按 F 入座。飞行暂停后可离开座位，结束本轮训练。<h2>飞行指南</h2>按 J 执行短程跃迁，抵达后保留累计击破数、重新生成本波目标。冷却时间为 8 秒。按 B 暂停并查看控制台。点击旋钮、拨杆或按数字 1 至 8 切换设备。驾驶台共 38 个控件。中排按键直接选档，红色 RST 恢复对应侧的默认设置。最下排联动全船设备，最右键测试指示灯。再按 B 继续飞行。按 V 在后排与驾驶舱之间切换，Q / E 左右倾斜，连续射击过热会自动冷却。对准橙色标记的训练无人机，标记变黄时可辅助瞄准。避开陨石和来袭光束，每完成一波可恢复部分护盾。
+<dialog id="manual"><button id="close">×</button><h2>查看细节</h2>拖动旋转完整船体，滚轮缩放，按住右键或 Shift 拖动平移。数字 1 至 6 或「切换机位」查看局部，双击或按 0 恢复全景。H 键隐藏或恢复界面。近景按 Esc 回到角色。<h2>全船系统　G</h2>机务车 K-07 会自行巡逻。点击小车或用「机务车」切换跟随、待命和巡逻。按 G 调整通风、照明、电台、舱门和外壳设备。按 Esc 收起面板。「系统巡检」逐个读取开关状态。<h2>步行探索</h2>按 M 打开甲板导航，可选舱室或环廊巡游。上下层通过中央竖井换层。拖动环顾，使用摇杆或 WASD 行走。Q / E 转向，C 切换人称。按 V 查看飞行员，拖动旋转，滚轮放大。再次按 V 回到原地。靠近棋桌或舱内设备时，按 R 操作。点击门边发光按键可保持单门开启。在前部货梯可升降托盘，登船坡道可切换双向引导灯。进入货舱可打开工具箱，在气闸和逃生舱可启动气密自检。抵达驾驶座后按 B 查看仪表。按 F 自动走向驾驶舱，到达后再按 F 入座。飞行暂停后可离开座位，结束本轮训练。<h2>操纵杆与射击台　T</h2>拖动握把或中央小屏转向。按住任一握把顶端红键或空格开火，松开后自动回弹。飞行中按 T 切换射击台与原视角。在上、下层观察位也可按 T 入座，暂停后选择「离开座位」可回到原观察位。射击台转向独立于船头，拖动握把或用 WASD 转向。点击两侧按键或按 1 至 4 切换脉冲模式、辅助、两倍放大和回中。<h2>飞行指南</h2>按 J 执行短程跃迁，抵达后保留累计击破数、重新生成本波目标。冷却时间为 8 秒。按 B 暂停并查看控制台。点击旋钮、拨杆或按数字 1 至 8 切换设备。驾驶台共 38 个控件。中排按键直接选档，红色 RST 恢复对应侧的默认设置。最下排联动全船设备，最右键测试指示灯。再按 B 继续飞行。按 V 在后排与驾驶舱之间切换，Q / E 左右倾斜，连续射击过热会自动冷却。对准橙色标记的训练无人机，标记变黄时可辅助瞄准。避开陨石和来袭光束，每完成一波可恢复部分护盾。
 <p>俯仰与转向<b>WASD / 方向键</b></p><p>连续射击<b>空格 / 鼠标左键</b></p><p>加速 / 减速<b>Shift / X</b></p><p>切换视角 / 后排视角<b>C / V</b></p><p>暂停与退出<b>P / Esc</b></p>手机拖动画面控制航向，按住右侧开火键射击。</dialog>
 <style>
 #systems{white-space:nowrap;letter-spacing:.05em;gap:8px;background:#252720ed;color:#ffdb94;border-color:#b79654aa}
@@ -187,4 +219,4 @@ body.inTransit header,body.inTransit .flight,body.inTransit #hud,body.inTransit 
 <div id="checks"><button id="selfCheck">系统巡检</button><button id="shortJump">短程跃迁　J</button></div>
 </aside>
 <div id="radioLog" hidden></div>
-<div id="loading">正在载入千年隼…</div><script type="module" src="game.js"></script></html>
+<div id="loading">正在载入千年隼…</div><script type="module" src="game.js?v=3c59fd94ab89"></script></html>
