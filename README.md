@@ -1,14 +1,35 @@
-# 千年隼 · Millennium Falcon
+# Millennium Falcon · Orbital Fleet
 
-[跟随角色登上射击台](https://peckzou.github.io/millennium-falcon/?view=station&crew=host) · [下层入口](https://peckzou.github.io/millennium-falcon/?view=station&deck=lower&crew=track) · [伙伴与藏品](https://peckzou.github.io/millennium-falcon/?view=crew) · [查看整船](https://peckzou.github.io/millennium-falcon/)
+[Fly](https://peckzou.github.io/millennium-falcon/?view=flight) · [Chase camera](https://peckzou.github.io/millennium-falcon/?view=flight&camera=chase) · [Explore](https://peckzou.github.io/millennium-falcon/) · [中文驾驶](https://peckzou.github.io/millennium-falcon/?view=flight&lang=zh)
 
-按 L 挑选随行伙伴，按 M 选择甲板目的地，按 T 登上射击台。接管后按 V 切换到肩后，观察角色操作开关和双握把。
+English is the default. Select **中文** or **EN** to switch without restarting. If browser storage is available, the game remembers your choice. Use `?lang=en` or `?lang=zh` to open a specific language.
+
+**Fly the course.** Steer through ten blue gates among the 54 ships of the fleet. Follow the cyan pointer when the next gate is out of view. Fly straight through the first two gates and then pitch up. Each gate replenishes boost, and each completed lap restores shields. The orange markers identify training drones. Approach another ship too closely and your ship brakes automatically.
+
+| Action | Touch or mouse | Keyboard |
+|---|---|---|
+| Accelerate, slow down, reverse | Push the blue stick up or pull it down. Keep pulling to reverse. Release to hold thrust. | W / S |
+| Steer | Move the blue stick left or right | A / D |
+| Pitch | Slide the narrow trim bar beside the blue stick | Up / Down |
+| Aim and fire | Hold and drag the amber stick or drag with the right mouse button | Space fires forward |
+| Stop or boost | Brake or Boost | X or Shift |
+| Change view or roll | Select the current camera control to cycle views | C or Q / E |
+| Restart the route | Select the course readout | R |
+
+The cockpit grips also work independently. With a standard gamepad, steer and adjust thrust on the left stick, aim with the right stick, fire with RT, brake with LT and pitch using the D-pad. Use **G** for ship systems, **B** for the console, **T** for the gunner seat and **P** to pause. In the gunner seat, WASD controls the sight. The on-screen left stick still flies the ship.
+
+This unofficial WebGL 2 project uses separate exterior, interior and flight scenes. The layout and flight response are designed for interactive play.
+
+## 中文说明
+
+第一次打开时默认使用英文。点「中文」或「EN」可随时切换，不会重置位置或战绩。浏览器允许本地存储时会记住选择。使用 `?lang=zh` 或 `?lang=en` 可指定本次打开的语言。
+
+
+[登上射击台](https://peckzou.github.io/millennium-falcon/?view=station&crew=host&lang=zh) · [下层入口](https://peckzou.github.io/millennium-falcon/?view=station&deck=lower&crew=track&lang=zh) · [伙伴与藏品](https://peckzou.github.io/millennium-falcon/?view=crew&lang=zh)
 
 本项目属于非官方互动习作。船体长度按 34.52 米建模。内外景为独立场景，舱室尺度、操作逻辑与飞行参数根据体验设计。
 
-## 运行
-
-GitHub Pages 的发布目录为 gh-pages 分支根目录。也可在下载并解压后，进入该目录执行 `python -m http.server 3000`，访问 <http://localhost:3000/>。请使用支持 WebGL 2 的浏览器并启用硬件加速。着色器首次编译时可能需要等候片刻。
+在支持 WebGL 2 的浏览器中打开。GitHub Pages 的发布目录为 gh-pages 分支根目录。也可在下载并解压后，进入该目录执行 `python -m http.server 3000`，访问 <http://localhost:3000/>。
 
 ## 完整船体与近景
 
@@ -37,7 +58,7 @@ GitHub Pages 的发布目录为 gh-pages 分支根目录。也可在下载并解
 - 点「步行探索」进入主休息舱。WASD 或屏幕摇杆行走，拖动画面环顾，Q / E 或左右箭头转向。Shift 加快速度，C 切换第一与第三人称。跟随镜头靠墙时自动切换到角色视角。
 - M 或「甲板导航」显示当前位置与朝向，点击图上分区或列表按钮可自动走到目标。选「环廊巡游」会先到舰首，再沿环廊走完一圈。
 - 点「前往驾驶舱」或按 F 沿走廊自动行走。手动移动或拖动镜头可随时停止。到驾驶座旁再按 F 或点「入座驾驶」。暂停菜单的「离开座位」会结束当前训练，回到驾驶舱内。
-- 船体展示页拖动或双指缩放，点「开始驾驶」直接进入驾驶舱。飞行时用 WASD 或方向键转向，Shift 加速，X 减速，空格或左键连发，Q / E 倾斜机身，C 依次切换驾驶舱、追尾和后排视角，V 在驾驶舱与后排视角之间切换，P 或 Esc 暂停。手机拖动屏幕控制方向，按住开火键射击。目标变黄时可辅助瞄准。击破一波无人机后恢复部分护盾。
+- 船体展示页拖动或双指缩放，点「开始驾驶」直接进入驾驶舱。驾驶时用 W / S 调节推力，A / D 转向，上下方向键控制俯仰，Shift 加力，X 刹停，空格向前开火，按住鼠标右键拖动瞄准并开火，Q / E 倾斜机身，C 依次切换驾驶舱、追尾和后排视角，V 在驾驶舱与后排视角之间切换，P 或 Esc 暂停。手机拖动屏幕控制方向，按住开火键射击。目标变黄时可辅助瞄准。击破一波无人机后恢复部分护盾。
 
 ## 主休息舱的伙伴与藏品
 
@@ -53,9 +74,12 @@ GitHub Pages 的发布目录为 gh-pages 分支根目录。也可在下载并解
 
 ## 双握把操纵杆与射击台
 
-驾驶时，按住任意握把或中央小屏，向左右拖动转向，上下拖动控制俯仰。松手后操纵杆回正。按住握把顶部的红键或空格开火，可一边转动一边发射训练光束。手套、拇指、红键和杆上的热量显示跟随操作。按 V 可从后排观察飞行员转动手臂。
+- 左杆上推加速，左右转向，下拉减速。持续下拉，推力过零后进入倒飞。松开保持推力。左杆旁的竖条控制俯仰。
+- 按住右杆开火并拖动瞄准。左右杆可以同时操作，也可以直接拖动座舱的蓝色左握把和红色右握把。按 V 可从后排观察飞行员的动作。
+- 标准手柄用左摇杆转向和调推力，右摇杆瞄准，右扳机开火，左扳机制动，十字键控制俯仰。
+- 星轨舰队有 54 艘飞船和 10 个蓝色导航环。按顺序穿环，留意青色方向箭头。前两个环可直飞，随后抬高机头。过环恢复推进储能，完成一圈恢复护盾。接近舰体会自动制动。按 R 或点底部航程表返回起点。
 
-飞行时按 **T**，或点「射击台 T」。在这个位置，船保持进入时的航向，拖动握把或使用 WASD 单独转动瞄准视角。松手会停在当前方向。再次按 T 回原驾驶视角。左屏显示相对于机身的方向与俯仰，右屏显示热量、累计击破与命中信号。
+飞行时按 **T**，或点「射击台 T」。在这个位置，屏幕左杆仍可驾驶，右杆可瞄准并开火。拖动座位前的握把或使用 WASD 可单独转动瞄准视角。松手会停在当前方向。再次按 T 回原驾驶视角。左屏显示相对于机身的方向与俯仰，右屏显示热量、累计击破与命中信号。
 
 |射击台按键|功能|
 |---|---|
@@ -96,5 +120,11 @@ GitHub Pages 的发布目录为 gh-pages 分支根目录。也可在下载并解
 中排 18 个按键可直接选定照明、量程、转向、推力、能源与脉冲的 16 种预设。两个红色 RST 分别恢复左侧 01–04 和右侧 05–08 的默认设置。四块指针表从左到右对应速度、推进储能、护盾、热量。中央屏幕同步显示上述数值和训练统计。
 
 最下排有 12 个实体按键。前 11 个与全船系统的对应开关联动，最右侧按键短暂点亮驾驶台指示灯，便于检查。
+
+## Credits · 素材与来源
+
+- The flight course, fleet models and orbital horizon are adapted from the public [Minest Orbital Fleet project](https://focusboard-drab.vercel.app/interactive-3d/orbit/index.html) ([download](https://focusboard-drab.vercel.app/interactive-3d/downloads/Fleet.zip)). This version integrates the Falcon, instanced rendering, signed thrust, two-stick controls and drone training.
+- [Solar System Scope, Earth Clouds](https://www.solarsystemscope.com/textures/) is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The shader layers and recolors the clouds.
+- The [Earth surface image](https://threejs.org/examples/textures/planets/earth_atmos_2048.jpg) comes from Three.js examples.
 
 本项目的 3D 渲染使用 [Three.js](https://threejs.org/)，见 [第三方许可](THREE-LICENSE.txt)。

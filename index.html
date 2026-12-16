@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-CN"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover"><title>千年隼 · Millennium Falcon</title><meta name="description" content="在浏览器里探索千年隼，和机务车沿环形走廊穿过 16 个分区，操纵驾驶台、试飞并跃迁到远方星区。"><link rel="icon" href="data:,">
+<!DOCTYPE html><html lang="en"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover"><title data-zh="千年隼 · Millennium Falcon">Millennium Falcon</title><meta name="description" content="Explore the Millennium Falcon with a droid, visit 16 compartments, take the controls and jump to a new sector." data-zh-content="在浏览器里探索千年隼，和机务车沿环形走廊穿过 16 个分区，操纵驾驶台、试飞并跃迁到远方星区。"><link rel="icon" href="data:,">
 <style>
 *{box-sizing:border-box;user-select:none;-webkit-tap-highlight-color:transparent}body{margin:0;background:#050c16;color:#f6f8ff;font:14px Arial,"Microsoft Yahei",sans-serif;overflow:hidden;touch-action:none}canvas,main,#overlay,#loading{position:fixed;inset:0;width:100%;height:100%}canvas{cursor:grab}canvas:active{cursor:grabbing}#hud,main{pointer-events:none}main{background:linear-gradient(#0108129c,transparent 21%,transparent 65%,#020912de)}header,footer,.row,.identity,button,#flightbar,.meter{display:flex;align-items:center}header,footer,#flightbar{position:absolute;left:4%;right:4%;justify-content:space-between}header{top:5%}footer{bottom:6%;align-items:end}.row{gap:12px}.identity{gap:15px;letter-spacing:3px;font:700 17px monospace}.identity small{color:#c1c9d5;font:12px sans-serif;letter-spacing:3px;border-left:1px solid #ffffff55;padding-left:15px}
 svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.65;fill:none;stroke-linecap:round;stroke-linejoin:round}
@@ -36,21 +36,21 @@ body[data-mode=model] h1{font-size:clamp(30px,3.32vw,66px);letter-spacing:.12em;
 #hint{bottom:4.5%;font-size:12px}
 @media(max-width:1199px),(pointer:coarse){#hint{display:none}}
 </style><canvas id="hud"></canvas>
-<button id="showUI">显示界面</button><main>
-<button class="lounge" id="deckOpen"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 1v6m0 10v6M1 12h6m10 0h6"/></svg>甲板导航　M</button>
-<button id="lens" title="切换细节机位"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6M7 10h6M10 7v6"/></svg><span id="lensName">整船</span><span id="closeName">角色跟随</span>　切换机位</button>
+<button id="showUI" data-zh="显示界面">Show interface</button><main>
+<button class="lounge" id="deckOpen"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 1v6m0 10v6M1 12h6m10 0h6"/></svg><span data-zh="甲板导航　M">Deck map  M</span></button>
+<button id="lens" title="Cycle through detail views" data-zh-title="切换细节机位"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6M7 10h6M10 7v6"/></svg><span id="lensName" data-zh="整船">Full ship</span><span id="closeName" data-zh="角色跟随">Follow</span><b class="cameraAction" data-zh="切换机位">Next view</b></button>
 <header>
-<div class="identity"><svg viewBox="0 0 52 40"><path d="M2 35 20 4h8L10 35zm13 0L30 9l4 7-11 19zm13 0 8-14 8 14z"/></svg>YT-1300 <small>科雷利亚轻型货船</small></div>
+<div class="identity"><svg viewBox="0 0 52 40"><path d="M2 35 20 4h8L10 35zm13 0L30 9l4 7-11 19zm13 0 8-14 8 14z"/></svg>YT-1300 <small data-zh="科雷利亚轻型货船">Corellian light freighter</small></div>
 <div class="flight" id="score"></div>
 <div class="row">
-<button id="systems" title="全船系统 G" aria-label="全船系统 G" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 6h6m4 0h8M3 12h12m4 0h2M3 18h3m4 0h11"/><circle cx="11" cy="6" r="2"/><circle cx="17" cy="12" r="2"/><circle cx="8" cy="18" r="2"/></svg><span>全船系统 G</span></button>
-<button class="flight" id="jump">跃迁<kbd>J</kbd></button><button id="crewCam" class="flight">肩后视角 V</button><button id="again" class="flight">重演</button><button class="flight" id="gun">射击台 T</button><button class="flight" id="focus">控制台 B</button><button class="flight" id="view">驾驶舱</button><button class="flight" id="pause" title="暂停">Ⅱ</button>
-<button class="lounge" id="home">返回船体</button><button id="clean" title="隐藏界面 H"><svg viewBox="0 0 24 24"><path d="M2 12Q12-2 22 12Q12 26 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button><button id="sound" title="音效"><svg viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3Z"/><path d="M16 8q4 4 0 8m3-11q7 7 0 14"/></svg></button>
-<button id="help" title="操作指南"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4.5 2.6Q12 12 12 14m0 2.5v.1"/></svg></button>
-<button id="full" title="全屏"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
+<button class="locale" id="language" type="button" lang="zh-CN" title="Switch to Chinese" aria-label="Switch to Chinese · 中文"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><span>中文</span></button><button id="systems" title="Systems  G" data-zh-title="全船系统 G" aria-label="Systems  G" data-zh-aria-label="全船系统 G" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 6h6m4 0h8M3 12h12m4 0h2M3 18h3m4 0h11"/><circle cx="11" cy="6" r="2"/><circle cx="17" cy="12" r="2"/><circle cx="8" cy="18" r="2"/></svg><span data-zh="全船系统 G">Systems  G</span></button>
+<button class="flight" id="jump"><span id="jumpLabel" data-zh="跃迁">Jump</span><kbd>J</kbd></button><button id="crewCam" class="flight" data-zh="肩后视角 V">Shoulder  V</button><button id="again" class="flight" data-zh="重演">Replay</button><button class="flight" id="gun" data-zh="射击台 T">Gunner  T</button><button class="flight" id="focus" data-zh="控制台 B">Console  B</button><button class="flight" id="view" data-zh="驾驶舱">Cockpit</button><button class="flight" id="pause" aria-label="Pause" data-zh-aria-label="暂停" title="Pause" data-zh-title="暂停">Ⅱ</button>
+<button class="lounge" id="home" data-zh="返回船体">Exterior</button><button id="clean" title="Hide interface  H" data-zh-title="隐藏界面 H"><svg viewBox="0 0 24 24"><path d="M2 12Q12-2 22 12Q12 26 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button><button id="sound" title="Sound" data-zh-title="音效"><svg viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3Z"/><path d="M16 8q4 4 0 8m3-11q7 7 0 14"/></svg></button>
+<button id="help" title="Controls" data-zh-title="操作指南"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4.5 2.6Q12 12 12 14m0 2.5v.1"/></svg></button>
+<button id="full" title="Full screen" data-zh-title="全屏"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
 </div></header>
-<footer class="model"><div><h1>千年隼</h1><summary>MILLENNIUM FALCON</summary></div>
-<div class="row" id="modelActions"><button id="museum">伙伴与藏品</button><button id="demo" title="跟随船员攀梯、入座和射击">登上射击台</button><button id="room">步行探索</button><button class="primary" id="fly">开始驾驶 <svg viewBox="0 0 24 24"><path d="m5 5 7 7-7 7m8-14 7 7-7 7"/></svg></button></div></footer>
+<footer class="model"><div><h1 data-zh="千年隼">Millennium Falcon</h1><summary data-zh="MILLENNIUM FALCON">YT-1300 / LIGHT FREIGHTER</summary></div>
+<div class="row" id="modelActions"><button id="museum" data-zh="伙伴与藏品">Crew &amp; relics</button><button id="demo" title="Follow the pilot up the ladder and into the gunner seat" data-zh-title="跟随船员攀梯、入座和射击" data-zh="登上射击台">Gunner seat</button><button id="room" data-zh="步行探索">Explore</button><button class="primary" id="fly"><span data-zh="开始驾驶">Fly</span> <svg viewBox="0 0 24 24"><path d="m5 5 7 7-7 7m8-14 7 7-7 7"/></svg></button></div></footer>
 <style>
 #walkbar{position:absolute;left:4%;right:4%;bottom:5%;display:flex;justify-content:space-between;align-items:end}
 #walkbar small{color:#ffc968;letter-spacing:3px;font:bold 11px monospace}
@@ -64,9 +64,9 @@ body[data-mode=hold] #hint{display:none}body[data-mode=hold] main{background:lin
 @media(max-width:760px){body[data-mode=hold] .identity{display:none}body[data-mode=hold] header{justify-content:flex-end}#walkbar .row{flex-wrap:wrap;justify-content:flex-end;max-width:60%}#walkbar button{font-size:12px;padding:0 9px}#place{font-size:19px}#pad{width:93px;height:93px;bottom:26%}#walkbar small{font-size:10px;letter-spacing:.3px}}
 @media(max-height:490px){#pad{bottom:10%;height:78px;width:78px}#walkbar>div:first-child{display:none}#walkbar{justify-content:flex-end}}
 </style>
-<div class="lounge" id="walkbar"><div><small id="routeInfo">DECK　/　01</small><div id="place">主休息舱</div></div><div class="row"><button id="back" hidden>返回休息舱</button><button id="pov">第一人称</button><button class="primary" id="go">前往驾驶舱</button></div></div>
-<div id="pad" class="lounge"><i></i></div><div id="walkhint" class="lounge">WASD 行走　·　M 甲板图　·　R 操作设备</div>
-<div id="hint"><button title="重置视角" id="reset"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg></button>拖动旋转　·　滚轮或双指缩放</div>
+<div class="lounge" id="walkbar"><div><small id="routeInfo">DECK　/　01</small><div id="place" data-zh="主休息舱">Main lounge</div></div><div class="row"><button id="back" hidden data-zh="返回休息舱">Lounge</button><button id="pov" data-zh="第一人称">First person</button><button class="primary" id="go" data-zh="前往驾驶舱">To cockpit</button></div></div>
+<div id="pad" class="lounge"><i></i></div><div id="walkhint" class="lounge" data-zh="WASD 行走　·　M 甲板图　·　R 操作设备">WASD Move  ·  M Map  ·  R Interact</div>
+<div id="hint"><button title="Reset view" data-zh-title="重置视角" id="reset"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg></button><span data-zh="拖动旋转　·　滚轮或双指缩放">Drag to rotate · Scroll or pinch to zoom</span></div>
 <style>
 #feedback,#device,#controls,#panelReadout,#panelTitle,#switchList{position:absolute}
 #feedback{top:15%;left:50%;transform:translateX(-50%);padding:10px 18px;background:#05111bea;color:#ffd185;white-space:nowrap;border-radius:5px;letter-spacing:1px}
@@ -86,11 +86,11 @@ body.console main>*:not(#controls),body.console #hud{display:none!important}
 @media(orientation:portrait) and (max-aspect-ratio:4/5){#switchList{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;bottom:12%;left:3%;right:3%}#switchList button{display:grid;padding:5px 2px;gap:1px;height:49px;font-size:11px;letter-spacing:0}#switchList small{color:#ffcf85;font-size:11px}}
 @media(max-height:500px){#controls .row{top:2%}#panelReadout{bottom:2%;padding:4px 10px}#device{top:calc(3% + 90px)}}
 </style>
-<button class="lounge" id="companion">伙伴与藏品　L</button>
+<button class="lounge" id="companion" data-zh="伙伴与藏品　L">Crew &amp; relics  L</button>
 <section class="lounge" id="displayCase">
- <div id="who">选择随行伙伴</div>
- <div class="row" id="friends"><button aria-pressed="true">弧光</button><button>铆钉</button><button>司仪</button><button>机务车</button></div>
- <div class="row"><button id="glowProps">熄灭光剑</button><button id="roam">一起探索</button><button id="crewDemo" class="primary">登上射击台</button></div>
+ <div id="who" data-zh="选择随行伙伴">Choose a companion</div>
+ <div class="row" id="friends"><button aria-pressed="true" data-zh="弧光">Arc</button><button data-zh="铆钉">Rivet</button><button data-zh="司仪">Herald</button><button data-zh="机务车">Droid cart</button></div>
+ <div class="row"><button id="glowProps" data-zh="熄灭光剑">Sabers off</button><button id="roam" data-zh="一起探索">Explore together</button><button id="crewDemo" class="primary" data-zh="登上射击台">Gunner seat</button></div>
 </section>
 <style>
 #companion{position:fixed;bottom:14%;right:4%;height:40px;color:#98e0ef}
@@ -106,10 +106,10 @@ body:not(.collection) #displayCase,.collection #pilot,.collection #walkhint,.col
 @media(max-width:610px){#museum{bottom:70px}#companion{bottom:17%}}
 @media(max-height:490px){#companion{bottom:32%;height:31px}#displayCase{flex-direction:row}#displayCase button{padding:0 5px;font-size:11px}}
 </style>
-<button class="lounge" id="pilot">查看飞行员　V</button>
-<button class="lounge" id="device" hidden>操作设备　R</button>
-<button id="sitGun" class="lounge" hidden>入座射击　T</button>
-<div class="flight" id="gunKeys"><button>连发</button><button>辅助</button><button>放大</button><button>回中</button></div>
+<button class="lounge" id="pilot" data-zh="查看飞行员　V">Pilot view  V</button>
+<button class="lounge" id="device" hidden data-zh="操作设备　R">Interact  R</button>
+<button id="sitGun" class="lounge" hidden data-zh="入座射击　T">Take seat  T</button>
+<div class="flight" id="gunKeys"><button data-zh="连发">Auto</button><button data-zh="辅助">Assist</button><button data-zh="放大">Zoom in</button><button data-zh="回中">Center</button></div>
 <style>
 #touch button{padding:0;white-space:nowrap}
 #gun,#sitGun{color:#ffdaa0;border-color:#c28848}
@@ -141,20 +141,35 @@ body[data-mode=fly] #view,body[data-mode=fly] #focus{font-size:11px}
 .gunnery #feedback{top:calc(5% + 83px)!important}
 }
 </style>
-<button class="lounge" id="demoWalk">登上射击台　T</button>
+<button class="lounge" id="demoWalk" data-zh="登上射击台　T">Gunner seat  T</button>
 <div id="feedback" hidden></div>
 <div id="controls" hidden>
-<div id="panelTitle">驾驶台</div>
-<div class="row"><button id="closePanel">继续飞行　B</button><button class="primary" id="launch">入座驾驶　F</button></div>
+<div id="panelTitle" data-zh="驾驶台">Console</div>
+<div class="row"><button class="locale" type="button" lang="zh-CN" title="Switch to Chinese" aria-label="Switch to Chinese · 中文"><span>中文</span></button><button id="closePanel" data-zh="继续飞行　B">Resume  B</button><button class="primary" id="launch" data-zh="入座驾驶　F">Take seat  F</button></div>
 <div id="panelReadout"></div><div id="switchList"></div>
 </div>
 
-<div id="flightbar" class="flight"><div><div class="meter">护盾<i><b id="health"></b></i></div><div class="meter">推进<i><b id="energy"></b></i></div><div class="meter">热量<i><b id="temp"></b></i></div></div><div><span id="speed"></span> m/s</div></div>
-<div class="flight" id="touch"><button id="boost">加速</button><button id="fire" class="primary">开火</button></div>
+<div class="flight" id="dual">
+ <div class="stickUnit" id="driveUnit">
+  <div class="stickCaption" data-zh="转向 · 推力">Steer · Thrust</div>
+  <button class="joy" id="helmPad" aria-label="Steer and throttle" data-zh-aria-label="转向和前后推进" title="Push up to accelerate, pull down to brake and reverse" data-zh-title="上推加速，下拉减速直至倒飞"><i></i></button>
+  <button id="pitchPad" aria-label="Pitch" data-zh-aria-label="俯仰" title="Drag up or down to pitch" data-zh-title="上下拖动调整俯仰"><i></i></button>
+ </div>
+ <div class="stickUnit" id="aimUnit">
+  <div class="stickCaption" data-zh="瞄准 · 开火">Aim · Fire</div>
+  <button class="joy" id="aimPad" aria-label="Aim and fire" data-zh-aria-label="瞄准和开火" title="Hold to fire, drag to aim" data-zh-title="按住开火，拖动瞄准"><i></i></button>
+ </div>
+ <button id="courseReadout" title="Reset course  R" data-zh-title="返回航线起点 R">
+  <span id="courseName" data-zh="星轨舰队">Orbital Fleet</span>
+  <span id="gateInfo"></span><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg>
+ </button>
+</div>
+<div id="flightbar" class="flight"><div><div class="meter"><span data-zh="护盾">Shields</span><i><b id="health"></b></i></div><div class="meter"><span data-zh="推进">Boost</span><i><b id="energy"></b></i></div><div class="meter"><span data-zh="热量">Heat</span><i><b id="temp"></b></i></div></div><div id="velocity"><div id="driveReadout"></div><span id="speed"></span> m/s</div></div>
+<div class="flight" id="touch"><button id="boost" title="Hold to boost  Shift" data-zh-title="按住加速 Shift" data-zh="加速">Boost</button><button id="brake" title="Stop and hold  X" data-zh-title="刹停并保持零推力 X" data-zh="刹停">Brake</button><button id="fire" title="Hold to fire  Space" data-zh-title="按住开火 空格" class="primary" data-zh="开火">Fire</button></div>
 </main>
 <div id="motion" hidden>
-<div id="takeTitle"><small>YT · 1300　 /　 GUNNER</small><strong id="motionLabel">进入竖井</strong><i><b id="motionFill"></b></i></div>
-<div class="row"><button id="motionPause" aria-label="暂停">Ⅱ</button><button id="takeOver">接管操作　↵</button></div>
+<button class="locale" type="button" lang="zh-CN" title="Switch to Chinese" aria-label="Switch to Chinese · 中文"><span>中文</span></button><div id="takeTitle"><small>YT · 1300　 /　 GUNNER</small><strong id="motionLabel" data-zh="进入竖井">Entering the shaft</strong><i><b id="motionFill"></b></i></div>
+<div class="row"><button id="motionPause" aria-label="Pause" data-zh-aria-label="暂停">Ⅱ</button><button id="takeOver" data-zh="接管操作　↵">Take over  ↵</button></div>
 </div>
 <div id="iris" hidden><div></div><div></div></div>
 <style>
@@ -183,7 +198,7 @@ body.gunnery header button{white-space:nowrap}
 @media(max-width:680px){#modelActions{gap:6px}#modelActions button,#modelActions .primary{padding:0 6px;white-space:nowrap;font-size:13px;letter-spacing:0}#takeTitle small{font-size:9px;letter-spacing:0}#takeTitle strong{font-size:16px}#demoWalk{font-size:12px}}
 @media(max-height:500px){#demoWalk{bottom:33%;left:5%;height:29px}#motion{bottom:3%}}
 </style>
-<div id="overlay" hidden><h2 id="result"></h2><div id="report"></div><div class="row"><button id="exit">返回船体</button><button id="resume" class="primary">继续飞行</button></div><button id="desk">离开座位 · 步行探索</button></div>
+<div id="overlay" hidden><button class="locale" type="button" lang="zh-CN" title="Switch to Chinese" aria-label="Switch to Chinese · 中文"><span>中文</span></button><h2 id="result"></h2><div id="report"></div><div class="row"><button id="exit" data-zh="返回船体">Exterior</button><button id="resume" class="primary" data-zh="继续飞行">Resume</button></div><button id="desk" data-zh="离开座位 · 步行探索">Leave seat · Explore on foot</button></div>
 <style>
 #deckFlash{position:fixed;inset:0;background:#08121a;pointer-events:none;opacity:0}
 #deckOpen{position:absolute;top:calc(5% + 60px);left:4%;height:36px;background:#081827cf;letter-spacing:1px;font-size:13px}
@@ -207,12 +222,16 @@ body.gunnery header button{white-space:nowrap}
 @media(max-height:510px){#deckOpen{top:calc(3% + 45px)}}
 </style>
 <div id="deckFlash"></div>
-<dialog id="deckMap"><button id="deckClose" aria-label="关闭甲板图">×</button><h2>甲板导航　<span>YT-1300　/　DECK PLAN</span></h2>
-<p>当前位置　<strong id="here"></strong>　·　选择区域自动行走，移动或拖动画面即可接管。</p>
+<dialog id="deckMap"><button class="locale" type="button" lang="zh-CN" title="Switch to Chinese" aria-label="Switch to Chinese · 中文"><span>中文</span></button><button id="deckClose" aria-label="Close deck map" data-zh-aria-label="关闭甲板图">×</button><h2><span data-zh="甲板导航">Deck map</span>　<span>YT-1300　/　DECK PLAN</span></h2>
+<p><span data-zh="当前位置">You are in</span> <strong id="here"></strong> <span data-zh="· 选择区域自动行走，移动或拖动画面即可接管。">· Pick a destination to walk there. Move or drag to take control.</span></p>
 <div id="deckLayout"><canvas id="deckChart" width="720" height="720"></canvas><div id="places"></div></div>
 </dialog>
-<dialog id="manual"><button id="close">×</button><h2>伙伴与藏品　L</h2>在主休息舱选择一位随行伙伴。展柜可以开关光剑照明。点「一起探索」回到甲板，也可以直接登上射击台。<h2>连续入座　T</h2>从首页或步行时按 T，跟随角色攀梯、踏上平台、入座、握杆、拨动开关和训练射击。演示约 17 秒。Enter 提前接管，P 暂停。接管后按 V 切换肩后视角与第一人称，点击「重演」重新观看。<h2>查看细节</h2>拖动旋转完整船体，滚轮缩放，按住右键或 Shift 拖动平移。数字 1 至 6 或「切换机位」查看局部，双击或按 0 恢复全景。H 键隐藏或恢复界面。近景按 Esc 回到角色。<h2>全船系统　G</h2>机务车 K-07 会自行巡逻。点击小车或用「机务车」切换跟随、待命和巡逻。按 G 调整通风、照明、电台、舱门和外壳设备。按 Esc 收起面板。「系统巡检」逐个读取开关状态。<h2>步行探索</h2>按 M 打开甲板导航，可选舱室或环廊巡游。上下层通过中央竖井换层。拖动环顾，使用摇杆或 WASD 行走。Q / E 转向，C 切换人称。按 V 查看飞行员，拖动旋转，滚轮放大。再次按 V 回到原地。靠近棋桌或舱内设备时，按 R 操作。点击门边发光按键可保持单门开启。在前部货梯可升降托盘，登船坡道可切换双向引导灯。进入货舱可打开工具箱，在气闸和逃生舱可启动气密自检。抵达驾驶座后按 B 查看仪表。按 F 自动走向驾驶舱，到达后再按 F 入座。飞行暂停后可离开座位，结束本轮训练。<h2>操纵杆与射击台　T</h2>拖动握把或中央小屏转向。按住任一握把顶端红键或空格开火，松开后自动回弹。飞行中按 T 登上射击台，接管后再按 T 回驾驶位。通过甲板导航选上、下层观察位可直接沿梯入座，暂停后选择「离开座位」可回到原观察位。射击台转向独立于船头，拖动握把或用 WASD 转向。点击两侧按键或按 1 至 4 切换脉冲模式、辅助、两倍放大和回中。<h2>飞行指南</h2>按 J 执行短程跃迁，抵达后保留累计击破数、重新生成本波目标。冷却时间为 8 秒。按 B 暂停并查看控制台。点击旋钮、拨杆或按数字 1 至 8 切换设备。驾驶台共 38 个控件。中排按键直接选档，红色 RST 恢复对应侧的默认设置。最下排联动全船设备，最右键测试指示灯。再按 B 继续飞行。按 V 在后排与驾驶舱之间切换，Q / E 左右倾斜，连续射击过热会自动冷却。对准橙色标记的训练无人机，标记变黄时可辅助瞄准。避开陨石和来袭光束，每完成一波可恢复部分护盾。
-<p>俯仰与转向<b>WASD / 方向键</b></p><p>连续射击<b>空格 / 鼠标左键</b></p><p>加速 / 减速<b>Shift / X</b></p><p>切换视角 / 后排视角<b>C / V</b></p><p>暂停与退出<b>P / Esc</b></p>手机拖动画面控制航向，按住右侧开火键射击。</dialog>
+<dialog id="manual"><button class="locale" type="button" lang="zh-CN" title="Switch to Chinese" aria-label="Switch to Chinese · 中文"><span>中文</span></button><button id="close" aria-label="Close controls" data-zh-aria-label="关闭操作指南">×</button><h2 data-zh="双杆飞行">Twin-stick flight</h2>
+<span data-zh="左杆左右转向，上推加速，下拉减速，持续下拉可倒飞。松手保持推力。竖条控制机头俯仰。按住右杆开火，拖动它独立移动准星。也能直接拖动座舱里左右两个握把。">Use the left stick to steer. Push up to accelerate, pull back to slow down, then keep pulling to reverse. Release to hold thrust. Slide the vertical trim bar to pitch. Hold the right stick to fire and drag to aim. The two cockpit grips work the same way.</span>
+<h2 data-zh="星轨舰队">Orbital Fleet</h2>
+<span data-zh="依次穿过 10 个蓝色导航环。跟随青色箭头寻找下一环，穿过前两个环后抬头。每过一环补充推进储能，每圈额外恢复护盾。按 R 或点底部航程表回起点。W / S 调节推力，A / D 转向，方向键控制俯仰和转向，按 X 刹停。按住鼠标右键拖动瞄准并开火。标准手柄用左摇杆驾驶，右摇杆瞄准，右扳机开火，左扳机制动，十字键调节俯仰。">Fly through the ten blue gates in order. Follow the cyan arrow and pitch up after gate two. Each gate restores boost. Each lap also restores shields. Press R or select the course readout to restart. W / S adjust thrust, A / D steer, the arrows pitch and turn, and X brakes. Right-drag to aim and fire. On a standard gamepad, use the left stick to fly, the right stick to aim, RT to fire, LT to brake and the D-pad to pitch.</span>
+<h2 data-zh="伙伴与藏品　L">Crew &amp; relics  L</h2><span data-zh="在主休息舱选择一位随行伙伴。展柜可以开关光剑照明。点「一起探索」回到甲板，也可以直接登上射击台。">Select a companion in the main lounge and switch the two display sabers on or off. Choose Explore together to walk the deck or Gunner seat to start training.</span><h2 data-zh="连续入座　T">Taking the seat  T</h2><span data-zh="从首页或步行时按 T，跟随角色攀梯、踏上平台、入座、握杆、拨动开关和训练射击。演示约 17 秒。Enter 提前接管，P 暂停。接管后按 V 切换肩后视角与第一人称，点击「重演」重新观看。">Press T on the exterior or deck view to follow the pilot up the ladder, onto the platform and into the seat. Watch the pilot grip the controls, flip the switches and fire a practice burst. The sequence lasts about 17 seconds. Press Enter to take over early or P to pause. Afterward, V changes between shoulder and first person. Select Replay to watch it again.</span><h2 data-zh="查看细节">Inspect the ship</h2><span data-zh="拖动旋转完整船体，滚轮缩放，按住右键或 Shift 拖动平移。数字 1 至 6 或「切换机位」查看局部，双击或按 0 恢复全景。H 键隐藏或恢复界面。近景按 Esc 回到角色。">Drag to rotate. Scroll to zoom. Right-drag or hold Shift and drag to pan. Press 1–6 or select Next view to inspect details. Double-click or press 0 for the full ship. H hides or restores the interface. Press Esc to leave a close-up.</span><h2 data-zh="全船系统　G">Ship systems  G</h2><span data-zh="随行伙伴可以自行巡逻。点击伙伴或用「机务车」切换跟随、待命和巡逻。按 G 调整通风、照明、电台、舱门和外壳设备。按 Esc 收起面板。「系统巡检」逐个读取开关状态。">Select your droid or use the Droid control to switch between patrol, follow and stay. Press G for ventilation, lighting, radio, doors and exterior equipment. Run check reads each circuit in turn. Esc closes the panel.</span><h2 data-zh="步行探索">Explore</h2><span data-zh="按 M 打开甲板导航，可选舱室或环廊巡游。上下层通过中央竖井换层。拖动环顾，使用摇杆或 WASD 行走。Q / E 转向，C 切换人称。按 V 查看飞行员，拖动旋转，滚轮放大。再次按 V 回到原地。靠近棋桌或舱内设备时，按 R 操作。点击门边发光按键可保持单门开启。在前部货梯可升降托盘，登船坡道可切换双向引导灯。进入货舱可打开工具箱，在气闸和逃生舱可启动气密自检。抵达驾驶座后按 B 查看仪表。按 F 自动走向驾驶舱，到达后再按 F 入座。飞行暂停后可离开座位，结束本轮训练。">Press M to choose a compartment or tour the ring. The central shaft connects the decks. Drag to look around, use WASD or the stick to move, and turn with Q or E. C changes perspective. V opens a close-up of your pilot. Drag to rotate, scroll to zoom and press V again to return. Use R near the holo table or equipment. Select the lit door button to hold a door open. Try the freight lift, ramp lights, cargo crates and seal tests in the airlocks and escape pod. Press F to walk to the cockpit. Once there, B opens the console and F takes the seat. Pause to leave your seat and end training.</span><h2 data-zh="操纵杆与射击台　T">Gunner controls  T</h2><span data-zh="在驾驶舱拖动蓝色左杆驾驶、红色右杆瞄准开火。进入射击台后两支握把联动，按红键或空格开火。飞行中按 T 登上射击台，接管后再按 T 回驾驶位。通过甲板导航选上、下层观察位可直接沿梯入座，暂停后选择「离开座位」可回到原观察位。射击台转向独立于船头，拖动握把或用 WASD 转向。点击两侧按键或按 1 至 4 切换脉冲模式、辅助、两倍放大和回中。">In the cockpit, steer with the blue grip and aim and fire with the red grip. At the gunner station the grips move together. Hold a red button or Space to fire. Press T in flight to board the gunner station, then T again to return to the cockpit. You can also pick the upper or lower station on the deck map. Pause and select Leave seat to go back to that deck. Aim independently with the grips or WASD. Press 1–4 or use the side switches for fire mode, assist, zoom and centering.</span><h2 data-zh="飞行指南">Flying the Falcon</h2><span data-zh="按 J 执行短程跃迁，抵达后保留累计击破数、重新生成本波目标。冷却时间为 8 秒。按 B 暂停并查看控制台。点击旋钮、拨杆或按数字 1 至 8 切换设备。驾驶台共 38 个控件。中排按键直接选档，红色 RST 恢复对应侧的默认设置。最下排联动全船设备，最右键测试指示灯。再按 B 继续飞行。按 V 在后排与驾驶舱之间切换，Q / E 左右倾斜，连续射击过热会自动冷却。对准橙色标记的训练无人机，标记变黄时可辅助瞄准。避开陨石和来袭光束，每完成一波可恢复部分护盾。">J jumps to a new sector and resets the current wave while keeping your hit count. The drive cools down for eight seconds. B pauses flight and opens the console. Click a knob or switch, or use 1–8. Among the 38 controls, the middle row sets presets and the red RST keys reset each bank. The bottom row controls ship systems. The last key tests the lamps. Press B again to fly. V switches between rear seat and cockpit. Q and E roll the ship. Sustained fire triggers a cooldown. Track the orange drones. A yellow marker indicates aim assist. Dodge rocks and incoming beams. Each cleared wave restores some shields.</span>
+<p><span data-zh="俯仰与转向">Pitch and turn</span><b data-zh="方向键">Arrows</b></p><p><span data-zh="连续射击">Fire</span><b data-zh="空格 / 鼠标左键">Space / Left click</b></p><p><span data-zh="加力 / 刹停">Boost / Brake</span><b>Shift / X</b></p><p><span data-zh="切换视角 / 后排视角">Cycle views / Rear seat</span><b>C / V</b></p><p><span data-zh="暂停与退出">Pause and exit</span><b>P / Esc</b></p><span data-zh="手机可双指同时驾驶和射击，横屏视野更宽。">On a phone, use both thumbs to fly and shoot. Landscape gives you a wider view.</span></dialog>
 <style>
 #systems{white-space:nowrap;letter-spacing:.05em;gap:8px;background:#252720ed;color:#ffdb94;border-color:#b79654aa}
 #systems svg{height:16px;width:18px}
@@ -261,15 +280,272 @@ body.inTransit header,body.inTransit .flight,body.inTransit #hud,body.inTransit 
 @media(max-height:630px){#engineRoom{padding:10px}#engineRoom small{display:none}#engineRoom .strip{font-size:15px}#circuits button{height:56px;font-size:12px;gap:2px}#circuits{gap:5px 3px}.scope{margin:8px 0;padding:8px 9px;gap:3px}#meterLine,#waveform{display:none}#telemetry{border:0;padding:0}#checks button{height:32px}#checks{margin-top:8px}}
 @media(max-width:460px){body[data-mode=fly] #score{font-size:10px;white-space:nowrap;position:absolute;top:43px;left:9px}body[data-mode=fly] header{justify-content:center}#systems{font-size:12px}body[data-mode=hold] header{left:2%;right:2%}#radioLog{font-size:12px;top:17%}}
 </style>
-<aside id="engineRoom" hidden aria-label="全船系统">
-<div class="strip"><div><small>YT-1300　/　AUX 02</small>全船系统</div><span id="consoleSector"></span><button id="systemsBack" aria-label="收起全船系统 G">×</button></div>
+<aside id="engineRoom" hidden aria-label="Ship systems" data-zh-aria-label="全船系统">
+<div class="strip"><div><small>YT-1300　/　AUX 02</small><span data-zh="全船系统">Ship systems</span></div><span id="consoleSector"></span><button class="locale" type="button" lang="zh-CN" title="Switch to Chinese" aria-label="Switch to Chinese · 中文"><span>中文</span></button><button id="systemsBack" aria-label="Close ship systems  G" data-zh-aria-label="收起全船系统 G">×</button></div>
 <div class="scope">
 <canvas id="waveform" width="360" height="126"></canvas>
-<div id="meterLine"><span>负载 <b id="busLoad">0%</b></span><span>风机 RPM <b id="airSpeed">0</b></span></div>
+<div id="meterLine"><span><span data-zh="负载">Load</span> <b id="busLoad">0%</b></span><span><span data-zh="风机 RPM">Fan RPM</span> <b id="airSpeed">0</b></span></div>
 <div id="telemetry" aria-live="polite"></div><div id="systemNote"></div>
 </div>
 <div id="circuits"></div>
-<div id="checks"><button id="selfCheck">系统巡检</button><button id="shortJump">短程跃迁　J</button></div>
+<div id="checks"><button id="selfCheck" data-zh="系统巡检">Run check</button><button id="shortJump" data-zh="短程跃迁　J">Short jump  J</button></div>
 </aside>
 <div id="radioLog" hidden></div>
-<div id="loading">正在载入千年隼…</div><script type="module" src="game.js?v=6aec62f49328"></script></html>
+<style>
+/* Keep the language control available inside modal and full-screen views. */
+#loading{background:#070d17}
+.locale{font-weight:600;letter-spacing:.03em;gap:7px;font-size:13px;padding:0 11px}
+.locale svg{width:17px;height:17px}
+#motion>.locale,#overlay>.locale{position:fixed;right:4%;top:4%;height:36px}
+#overlay>.locale{background:#0d1928}
+#engineRoom .locale,dialog .locale{height:36px;min-width:38px;margin-right:6px;padding:0 8px;font-size:12px;letter-spacing:0}
+#consoleSector{margin-right:6px}
+dialog>.locale{float:right;margin:0 0 8px 6px}
+dialog #close,dialog #deckClose{height:36px}
+#manual{width:min(540px,92vw);line-height:1.62}
+#manual h2{font-size:21px;color:#fcd38e;margin:22px 0 6px}
+#manual h2:first-of-type{margin-top:3px}
+#manual p{margin:.65em 0;gap:12px;line-height:1.4}
+#manual b{text-align:right}
+#deckMap h2 span[data-zh]{display:inline;font:inherit;letter-spacing:inherit;color:inherit}
+#deckMap h2{line-height:1.4}
+#places button{min-width:0;white-space:normal;line-height:1.12;text-align:left}
+#places small{flex-shrink:0}
+#lens .cameraAction{font-weight:normal}
+:lang(en) button{letter-spacing:.02em}
+html[lang=en] .identity small{letter-spacing:1.7px;font-size:11px;text-transform:uppercase}
+html[lang=en] body[data-mode=model] h1{font-size:clamp(28px,2.8vw,62px);letter-spacing:.015em;font-weight:800;margin:0 0 8px;line-height:1}
+html[lang=en] summary{letter-spacing:.18em;font-size:clamp(10px,.91vw,15px)}
+html[lang=en] #modelActions button{padding:0 18px;white-space:nowrap}
+html[lang=en] #modelActions .primary{padding:0 25px}
+html[lang=en] #routeInfo{letter-spacing:1px}
+html[lang=en] #place{letter-spacing:.35px}
+html[lang=en] #score{letter-spacing:.3px;white-space:nowrap}
+html[lang=en] #engineRoom .strip{font-size:15px;letter-spacing:.04em}
+html[lang=en] #systemNote,html[lang=en] #telemetry{white-space:normal;letter-spacing:0}
+html[lang=en] #systemNote{min-height:32px;font-size:11px}
+html[lang=en] #telemetry{font-size:12px}
+html[lang=en] #circuits button{font-size:12px;letter-spacing:0}
+html[lang=en] #circuits button span{font-size:11px}
+html[lang=en] #takeTitle strong{letter-spacing:.03em}
+html[lang=en] #walkhint{white-space:nowrap}
+.meter{gap:6px;margin-top:6px}
+html[lang=en] .meter span{width:4.5em}
+#feedback,#radioLog{white-space:normal;width:max-content;max-width:92vw;text-align:center}
+@media(max-width:1680px){html[lang=en] #hint{display:none}}
+@media(max-width:1540px){body[data-mode=hold] #walkhint{display:none}}
+@media(max-width:1320px){
+ body[data-mode=fly] #sound,body[data-mode=fly] #full{display:none}
+ html[lang=en] .identity small{display:none}
+ html[lang=en] #modelActions button{font-size:14px;padding:0 13px;height:48px}
+}
+@media(max-width:1140px){
+ body[data-mode=fly] header .row{gap:5px}
+ body[data-mode=fly] header button{font-size:12px;min-width:32px;padding:0 7px}
+ html[lang=en] #modelActions{gap:7px}
+ html[lang=en] #modelActions button{font-size:13px;padding:0 10px}
+ #language svg{display:none}
+}
+@media(max-width:940px){
+ #engineRoom{width:min(378px,58vw)}
+ body[data-mode=fly] #score{position:absolute;left:0;top:45px}
+ body[data-mode=fly] header{justify-content:flex-end}
+ html[lang=en] #displayCase{flex-direction:column}
+ html[lang=en] #displayCase .row{gap:4px}
+ html[lang=en] #modelActions button{padding:0 8px}
+ #places button{gap:4px;padding:0 6px;font-size:12px}
+}
+@media(max-width:760px){
+ html[lang=en] #modelActions button{font-size:12px;padding:0 8px;gap:4px}
+ html[lang=en] #place{font-size:17px}
+ html[lang=en] #routeInfo{font-size:10px;letter-spacing:.3px}
+ html[lang=en] #walkbar>div:first-child{max-width:41%}
+ #walkbar .row{gap:5px}
+ #walkbar button{padding:0 7px;font-size:11px;letter-spacing:0}
+ #language{padding:0 8px}
+ body[data-mode=hold] header .row{gap:5px}
+ #manual,#deckMap{padding:16px}
+ #manual h2,#deckMap h2{font-size:18px}
+ #lens,#deckOpen{padding:0 8px;gap:6px;font-size:12px}
+ #panelTitle{font-size:13px}
+ #controls .row{gap:5px}
+}
+@media(max-width:680px){
+ #modelActions .primary svg{display:none}
+ html[lang=en] #modelActions button{font-size:12px;padding:0 6px}
+ #language{gap:4px}
+ html[lang=en] #displayCase button{padding:0 7px;letter-spacing:0}
+ html[lang=en] #deckMap #places button{font-size:11px}
+ html[lang=en] #circuits button{font-size:11px}
+ body[data-mode=fly] header button{padding:0 5px;letter-spacing:0;gap:3px}
+ body[data-mode=fly] #score{font-size:11px;top:46px}
+}
+@media(max-width:610px) and (orientation:portrait){
+ #engineRoom{width:min(96vw,420px)}
+ #modelActions{position:relative;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:7px}
+ #modelActions #museum{position:static;height:42px!important}
+ #modelActions button,html[lang=en] #modelActions button{height:42px;font-size:14px}
+ footer.model{gap:18px}
+ body[data-mode=model] .identity{font-size:12px;gap:4px;white-space:nowrap}
+ body[data-mode=model] .identity svg{width:27px}
+ body[data-mode=model] header{left:3%;right:3%}
+ body[data-mode=model] header .row{gap:5px}
+ body[data-mode=model] header button{padding:0 6px;min-width:33px;font-size:12px}
+ #motion .row{gap:5px}
+ #motion .row button{font-size:12px;padding:0 8px}
+ #takeTitle{max-width:50%}
+ #takeTitle small{font-size:9px}
+ html[lang=en] #motionLabel{font-size:15px}
+ #feedback,#radioLog{font-size:12px;padding:8px 10px;letter-spacing:0}
+ html[lang=en] #companion,html[lang=en] #demoWalk{font-size:11px;letter-spacing:0}
+ html[lang=en] #displayCase button{font-size:11px}
+ html[lang=en] #deckOpen{letter-spacing:0}
+ #lens,#deckOpen{font-size:11px;padding:0 6px;gap:4px}
+ #lens svg,#deckOpen svg{width:15px}
+ #controls .row{top:6%;right:3%}
+ #controls .row button{padding:0 7px}
+ html[lang=en] #switchList button{font-size:10px}
+ #pilot,#device{font-size:11px;letter-spacing:0}
+}
+@media(max-width:540px){
+ body[data-mode=fly] #help{display:none}
+ body[data-mode=fly] header button{height:33px;min-width:25px;font-size:11px;padding:0 4px}
+ body[data-mode=fly] header .row{gap:3px}
+ .gunnery #gunKeys{top:calc(5% + 65px)}
+ body.gunnery #feedback{top:calc(5% + 102px)!important}
+ #systems svg,#deckOpen svg{display:none}
+ html[lang=en] #systems span{letter-spacing:0}
+ #takeTitle small{letter-spacing:0}
+ #engineRoom .strip .locale{margin-right:4px}
+}
+@media(max-width:400px){
+ body[data-mode=model] .identity{font-size:0;letter-spacing:0}
+ body[data-mode=model] .identity svg{width:33px}
+ #systems{letter-spacing:0}
+ #lens .cameraAction{display:none}
+ #engineRoom #consoleSector{font-size:10px;padding:5px}
+ html[lang=en] #circuits button span{font-size:10px}
+ body[data-mode=fly] header button{font-size:10px!important}
+ #engineRoom .strip{letter-spacing:0}
+}
+@media(max-width:355px){
+ #language{padding:0 5px}
+ body[data-mode=model] .identity{display:none}
+ body[data-mode=model] header{justify-content:flex-end}
+ body[data-mode=hold] #sound{display:none}
+ body[data-mode=fly] #focus{position:fixed;top:calc(5% + 40px);right:4%}
+ html[lang=en] #displayCase button{font-size:10px;padding:0 5px}
+ html[lang=en] #manual h2{font-size:16px}
+ #manual,#deckMap{padding:11px}
+ #walkbar .row{gap:4px}
+ #engineRoom #consoleSector{display:none}
+}
+@media(max-height:500px){
+ html[lang=en] #displayCase{flex-direction:row}
+ html[lang=en] #displayCase button{padding:0 5px;font-size:11px}
+ html[lang=en] #systemNote{min-height:16px}
+ #panelTitle{font-size:12px}
+ #motion>.locale{top:3%}
+}
+</style>
+<style>
+/* Twin-stick overlay. The narrow vertical control trims the nose independently. */
+:root{--joy-size:clamp(92px,min(19vh,22vw),144px);--joy-base:clamp(108px,16vh,144px)}
+#dual{pointer-events:none}
+.stickUnit{--ink:151,231,253;position:fixed;bottom:var(--joy-base);width:var(--joy-size);height:var(--joy-size);text-align:center}
+#driveUnit{left:4%}#aimUnit{right:4%;--ink:255,196,113}
+.stickCaption{position:absolute;width:max-content;left:50%;transform:translateX(-50%);bottom:calc(100% + 8px);padding:4px 8px;border-radius:4px;color:rgb(var(--ink));background:#030c16a1;font:600 11px/1.1 Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.joy,#pitchPad{width:100%;height:100%;position:relative;color:rgb(var(--ink));padding:0;touch-action:none;border-radius:50%;border:1px solid rgba(var(--ink),.52);background:radial-gradient(circle,rgba(9,18,24,.5),rgba(7,14,20,.72));box-shadow:inset 0 0 15px #0006,0 3px 16px #0003}
+.joy:before,.joy:after{position:absolute;content:"";pointer-events:none}
+.joy:before{inset:5%;border-radius:50%;background:repeating-conic-gradient(rgba(var(--ink),.56) 0deg 1.2deg,transparent 1.2deg 15deg);mask:radial-gradient(circle,transparent 62%,black 63%)}
+.joy:after{inset:19%;border-radius:50%;border:1px solid rgba(var(--ink),.28);background:linear-gradient(90deg,transparent 49%,rgba(var(--ink),.37) 49% 51%,transparent 51%),linear-gradient(0deg,transparent 49%,rgba(var(--ink),.37) 49% 51%,transparent 51%)}
+.joy i,#pitchPad i{display:block;position:absolute;z-index:1;background:rgb(var(--ink));width:34%;height:34%;border-radius:50%;border:1px solid #fff8;box-shadow:0 0 12px rgba(var(--ink),.33),inset 0 -5px 12px #2824204f;transform:translate(calc(var(--x)*98%),calc(var(--y)*-98%))}
+.stickUnit button[data-active=true]{border-color:rgb(var(--ink));box-shadow:inset 0 0 22px rgba(var(--ink),.27)}
+.stickUnit button:active{transform:none}
+#pitchPad{position:absolute;top:0;left:calc(100% + 12px);min-width:32px;width:32px;border-radius:22px;font:10px sans-serif}
+#pitchPad i{height:20%;width:72%;border-radius:6px;transform:translateY(calc(var(--y)*-175%))}
+#pitchPad:before,#pitchPad:after{content:'▲';position:absolute;top:8%}
+#pitchPad:after{content:'▼';top:auto;bottom:8%}
+#courseReadout{position:fixed;left:50%;transform:translateX(-50%);bottom:4%;display:grid;grid-template-columns:auto 19px;gap:4px 10px;min-width:154px;height:54px;background:#05141cde;border-color:#729ca566;padding:7px 15px;color:#baf4ff}
+#courseName{font:700 10px/1 Arial,sans-serif;text-transform:uppercase;letter-spacing:.14em;color:#ffd088}
+#courseReadout svg{grid-area:1/2/3/3;align-self:center;width:16px;height:16px}
+#gateInfo{font:12px monospace;white-space:nowrap}
+#driveReadout{font:600 12px/1.4 monospace;color:#94ebff;text-align:right}
+#driveReadout[data-negative=true]{color:#ffb77c}
+#velocity{text-align:right;white-space:nowrap;text-shadow:0 1px 4px #000}
+#flightbar{align-items:end}
+#touch{display:flex;position:fixed;bottom:calc(4% + 65px);left:50%;right:auto;transform:translateX(-50%);gap:6px}
+#touch button{min-width:0;width:66px;height:34px;border-radius:6px;font-size:12px;padding:0;letter-spacing:0}
+#brake{color:#aeeaff;background:#0c2835df}
+.gunnery #again{position:static;transform:none}
+#motionPause,#pause{font-size:0!important}
+#motionPause:after,#pause:after{content:"";display:block;width:4px;height:12px;border:solid currentColor;border-width:0 3px}
+#pause[data-hold=true]:after{border:6px solid transparent;border-left:9px solid currentColor;width:0;height:0}
+#demoWalk{bottom:min(15%,calc(21% - 48px))}
+@media(min-width:611px) and (max-width:800px){#pilot,#device{top:calc(5% + 105px)}}
+@media(max-width:1050px){#touch button{width:55px;height:30px}}
+@media(max-width:950px){
+ body.gunnery #again{position:fixed;left:auto;right:3%;top:calc(5% + 83px);height:30px;font-size:11px}
+ .gunnery #feedback{top:calc(5% + 121px)!important;font-size:11px}
+}
+@media(max-width:650px){
+ :root{--joy-size:clamp(85px,24vw,112px);--joy-base:clamp(100px,18vh,145px)}
+ .stickCaption{font-size:10px;letter-spacing:.03em}
+ #pitchPad{left:calc(100% + 6px);width:29px;min-width:29px}
+ #flightbar{bottom:2.5%;left:3%;right:3%}
+ #flightbar .meter i{width:clamp(37px,11vw,66px)}
+ #courseReadout{bottom:2.5%;height:43px;min-width:108px;padding:5px 8px;grid-template-columns:auto;gap:2px;left:52%}
+ #courseReadout svg{display:none}
+ #courseName{font-size:9px;letter-spacing:.06em}
+ #gateInfo,#driveReadout{font-size:10px}
+ #touch{bottom:calc(2.5% + 52px);gap:4px}
+ #touch button{width:46px;height:30px;font-size:11px}
+ body.gunnery #again{top:calc(5% + 44px)}
+ .gunnery #gunKeys{top:calc(5% + 81px)}
+ #feedback{top:calc(5% + 82px)}
+}
+@media(max-width:365px){
+ #speed{font-size:19px}
+ #velocity{font-size:11px}
+ #flightbar .meter i{width:28px}
+ #courseReadout{min-width:98px;padding:4px}
+ #driveReadout{font-size:9px}
+}
+@media(max-height:560px) and (orientation:landscape){
+ :root{--joy-size:clamp(72px,20vh,96px);--joy-base:64px}
+ #flightbar{bottom:3%;font-size:12px}
+ #flightbar .meter{font-size:10px;margin-top:4px}
+ #courseReadout{height:36px;bottom:3%;padding:4px 12px;gap:1px 6px}
+ #courseReadout svg{width:14px}
+ #touch{bottom:calc(3% + 43px)}
+ #touch button{height:27px}
+ #speed{font-size:20px}
+ .stickCaption{font-size:9px;bottom:calc(100% + 4px)}
+ #demoWalk{bottom:37%}
+ #pad{bottom:11%;height:72px;width:72px}
+ html[lang=en] #displayCase{flex-direction:row}
+ .gunnery #feedback{display:none}
+}
+@media(min-width:651px){
+ #touch{width:420px;height:48px;bottom:4%;align-items:center;pointer-events:none}
+ #courseReadout{height:48px;min-width:158px}
+ #touch button{height:40px;width:57px}
+ #touch #fire{margin-left:auto;width:120px}
+}
+@media(min-width:651px) and (max-width:920px){
+ #touch{width:360px}
+ #touch button{width:44px;font-size:11px}
+ #touch #fire{width:94px}
+ #flightbar .meter i{width:70px}
+ #courseReadout{padding:5px 8px;min-width:147px}
+}
+@media(min-width:651px) and (max-height:560px) and (orientation:landscape){
+ #touch,#courseReadout{bottom:3%;height:38px}
+ #touch button{height:34px}
+ #flightbar .meter{margin-top:4px}
+}
+@media(min-width:651px) and (max-width:735px){
+ #flightbar .meter i{width:47px}
+}
+</style>
+<div id="loading" data-zh="正在载入千年隼…">Loading Millennium Falcon…</div><script type="module" src="game.js?v=2fb40c7bd262"></script></html>
