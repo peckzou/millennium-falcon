@@ -44,13 +44,13 @@ body[data-mode=model] h1{font-size:clamp(30px,3.32vw,66px);letter-spacing:.12em;
 <div class="flight" id="score"></div>
 <div class="row">
 <button id="systems" title="全船系统 G" aria-label="全船系统 G" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 6h6m4 0h8M3 12h12m4 0h2M3 18h3m4 0h11"/><circle cx="11" cy="6" r="2"/><circle cx="17" cy="12" r="2"/><circle cx="8" cy="18" r="2"/></svg><span>全船系统 G</span></button>
-<button class="flight" id="jump">跃迁<kbd>J</kbd></button><button class="flight" id="gun">射击台 T</button><button class="flight" id="focus">控制台 B</button><button class="flight" id="view">驾驶舱</button><button class="flight" id="pause" title="暂停">Ⅱ</button>
+<button class="flight" id="jump">跃迁<kbd>J</kbd></button><button id="crewCam" class="flight">肩后视角 V</button><button id="again" class="flight">重演</button><button class="flight" id="gun">射击台 T</button><button class="flight" id="focus">控制台 B</button><button class="flight" id="view">驾驶舱</button><button class="flight" id="pause" title="暂停">Ⅱ</button>
 <button class="lounge" id="home">返回船体</button><button id="clean" title="隐藏界面 H"><svg viewBox="0 0 24 24"><path d="M2 12Q12-2 22 12Q12 26 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button><button id="sound" title="音效"><svg viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3Z"/><path d="M16 8q4 4 0 8m3-11q7 7 0 14"/></svg></button>
 <button id="help" title="操作指南"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4.5 2.6Q12 12 12 14m0 2.5v.1"/></svg></button>
 <button id="full" title="全屏"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
 </div></header>
 <footer class="model"><div><h1>千年隼</h1><summary>MILLENNIUM FALCON</summary></div>
-<div class="row" id="modelActions"><button id="room">步行探索</button><button class="primary" id="fly">开始驾驶 <svg viewBox="0 0 24 24"><path d="m5 5 7 7-7 7m8-14 7 7-7 7"/></svg></button></div></footer>
+<div class="row" id="modelActions"><button id="museum">伙伴与藏品</button><button id="demo" title="跟随船员攀梯、入座和射击">登上射击台</button><button id="room">步行探索</button><button class="primary" id="fly">开始驾驶 <svg viewBox="0 0 24 24"><path d="m5 5 7 7-7 7m8-14 7 7-7 7"/></svg></button></div></footer>
 <style>
 #walkbar{position:absolute;left:4%;right:4%;bottom:5%;display:flex;justify-content:space-between;align-items:end}
 #walkbar small{color:#ffc968;letter-spacing:3px;font:bold 11px monospace}
@@ -85,6 +85,26 @@ body.console main>*:not(#controls),body.console #hud{display:none!important}
 @media(max-width:610px){body[data-mode=fly] #sound,body[data-mode=fly] #full{display:none}body[data-mode=fly] header{left:2%;right:2%}body[data-mode=fly] header button{min-width:31px;padding:0 6px}#score{font-size:11px}#focus{letter-spacing:0}#flightbar .meter{font-size:11px;margin-top:5px}#panelTitle{top:2.2%;font-size:13px}#controls .row{top:6%}#panelReadout{bottom:2%;width:90%;padding:5px 9px}}
 @media(orientation:portrait) and (max-aspect-ratio:4/5){#switchList{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;bottom:12%;left:3%;right:3%}#switchList button{display:grid;padding:5px 2px;gap:1px;height:49px;font-size:11px;letter-spacing:0}#switchList small{color:#ffcf85;font-size:11px}}
 @media(max-height:500px){#controls .row{top:2%}#panelReadout{bottom:2%;padding:4px 10px}#device{top:calc(3% + 90px)}}
+</style>
+<button class="lounge" id="companion">伙伴与藏品　L</button>
+<section class="lounge" id="displayCase">
+ <div id="who">选择随行伙伴</div>
+ <div class="row" id="friends"><button aria-pressed="true">弧光</button><button>铆钉</button><button>司仪</button><button>机务车</button></div>
+ <div class="row"><button id="glowProps">熄灭光剑</button><button id="roam">一起探索</button><button id="crewDemo" class="primary">登上射击台</button></div>
+</section>
+<style>
+#companion{position:fixed;bottom:14%;right:4%;height:40px;color:#98e0ef}
+body:not(.collection) #displayCase,.collection #pilot,.collection #walkhint,.collection #lens,.collection #deckOpen{display:none}
+#displayCase{position:fixed;inset:auto 4% 4%;display:flex;align-items:center;justify-content:space-between;gap:9px}
+#displayCase button{background:#09161bee}
+#displayCase button.primary{background:#ffcc77}
+#displayCase [aria-pressed=true]{color:#ffca73;border-color:#ffca73}
+#who{font-size:14px;letter-spacing:1px;text-shadow:0 2px 5px #080708}
+.collection #companion{top:calc(5% + 54px);right:4%;bottom:auto}
+@media(max-width:1180px){#who{display:none}#displayCase .row{gap:6px}#displayCase button{font-size:12px;padding:0 9px}#modelActions{gap:6px}#modelActions button{padding:0 12px}}
+@media(max-width:835px){#displayCase{flex-direction:column;bottom:3%}#displayCase button{height:34px}#displayCase .row{gap:5px}#companion{font-size:12px;height:36px}#museum{position:absolute;bottom:calc(100% + 12px);right:0;height:36px!important}}
+@media(max-width:610px){#museum{bottom:70px}#companion{bottom:17%}}
+@media(max-height:490px){#companion{bottom:32%;height:31px}#displayCase{flex-direction:row}#displayCase button{padding:0 5px;font-size:11px}}
 </style>
 <button class="lounge" id="pilot">查看飞行员　V</button>
 <button class="lounge" id="device" hidden>操作设备　R</button>
@@ -121,6 +141,7 @@ body[data-mode=fly] #view,body[data-mode=fly] #focus{font-size:11px}
 .gunnery #feedback{top:calc(5% + 83px)!important}
 }
 </style>
+<button class="lounge" id="demoWalk">登上射击台　T</button>
 <div id="feedback" hidden></div>
 <div id="controls" hidden>
 <div id="panelTitle">驾驶台</div>
@@ -131,6 +152,37 @@ body[data-mode=fly] #view,body[data-mode=fly] #focus{font-size:11px}
 <div id="flightbar" class="flight"><div><div class="meter">护盾<i><b id="health"></b></i></div><div class="meter">推进<i><b id="energy"></b></i></div><div class="meter">热量<i><b id="temp"></b></i></div></div><div><span id="speed"></span> m/s</div></div>
 <div class="flight" id="touch"><button id="boost">加速</button><button id="fire" class="primary">开火</button></div>
 </main>
+<div id="motion" hidden>
+<div id="takeTitle"><small>YT · 1300　 /　 GUNNER</small><strong id="motionLabel">进入竖井</strong><i><b id="motionFill"></b></i></div>
+<div class="row"><button id="motionPause" aria-label="暂停">Ⅱ</button><button id="takeOver">接管操作　↵</button></div>
+</div>
+<div id="iris" hidden><div></div><div></div></div>
+<style>
+#iris{position:fixed;inset:0;z-index:18;display:flex;--travel:100%;overflow:hidden;touch-action:none}
+#iris div{width:50.3%;height:100%;position:absolute;left:0;background:linear-gradient(90deg,#14191d 90%,#343437 90%,#292829 91%,#151516 94%,#484548 96%,#0e1013 97%);transform:translateX(calc(-1 * var(--travel)))}
+#iris div:after{content:"";position:absolute;inset:41% 2% 41% auto;width:3px;background:#ffbd63;box-shadow:0 0 12px #ff9b56}
+#iris div+div{left:auto;right:0;transform:translateX(var(--travel)) rotate(180deg)}
+#motion{position:absolute;display:flex;inset:auto 4% 5%;justify-content:space-between;align-items:end;pointer-events:none}
+#takeTitle{display:grid;gap:7px;text-shadow:0 1px 6px black}
+#takeTitle small{color:#ffd28a;letter-spacing:2px;font:bold 11px monospace}
+#takeTitle strong{font-size:21px;letter-spacing:.12em}
+#takeTitle i{width:min(216px,36vw);height:2px;background:#ffffff3d}
+#takeTitle b{background:#ffcb72;display:block;height:100%;transform-origin:left}
+#motion button{background:#080c13cd}
+#demoWalk{position:fixed;bottom:16%;left:4%;color:#ffcf8c}
+#demo{color:#ffcf8c!important;border-color:#e4ae68a6!important}
+.macro #demoWalk,body:has(#sitGun:not([hidden])) #demoWalk,.boarding main,.boarding #hud,.clean #motion,body:not(.gunnery) #again,body:not(.gunnery) #crewCam{display:none!important}
+body.gunnery header button{white-space:nowrap}
+@media(max-width:1550px){#hint{display:none}}
+@media(min-width:680px) and (max-height:590px){#demoWalk,#companion{bottom:27%}}
+@media(max-width:540px){body.gunnery #focus{display:none}body.gunnery #again{height:31px;font-size:12px}body.gunnery #crewCam{font-size:11px}}
+@media(prefers-reduced-motion:reduce){#takeOver{border-color:#ffd487}}
+
+@media(max-width:1240px){body.gunnery #full,body.gunnery #sound{display:none}body.gunnery header .row{gap:5px}body.gunnery header button{font-size:12px;padding:0 7px}}
+@media(max-width:840px){body.gunnery #again{position:fixed;bottom:5%;left:51%;transform:translateX(-50%)}body.gunnery #help{display:none}}
+@media(max-width:680px){#modelActions{gap:6px}#modelActions button,#modelActions .primary{padding:0 6px;white-space:nowrap;font-size:13px;letter-spacing:0}#takeTitle small{font-size:9px;letter-spacing:0}#takeTitle strong{font-size:16px}#demoWalk{font-size:12px}}
+@media(max-height:500px){#demoWalk{bottom:33%;left:5%;height:29px}#motion{bottom:3%}}
+</style>
 <div id="overlay" hidden><h2 id="result"></h2><div id="report"></div><div class="row"><button id="exit">返回船体</button><button id="resume" class="primary">继续飞行</button></div><button id="desk">离开座位 · 步行探索</button></div>
 <style>
 #deckFlash{position:fixed;inset:0;background:#08121a;pointer-events:none;opacity:0}
@@ -159,7 +211,7 @@ body[data-mode=fly] #view,body[data-mode=fly] #focus{font-size:11px}
 <p>当前位置　<strong id="here"></strong>　·　选择区域自动行走，移动或拖动画面即可接管。</p>
 <div id="deckLayout"><canvas id="deckChart" width="720" height="720"></canvas><div id="places"></div></div>
 </dialog>
-<dialog id="manual"><button id="close">×</button><h2>查看细节</h2>拖动旋转完整船体，滚轮缩放，按住右键或 Shift 拖动平移。数字 1 至 6 或「切换机位」查看局部，双击或按 0 恢复全景。H 键隐藏或恢复界面。近景按 Esc 回到角色。<h2>全船系统　G</h2>机务车 K-07 会自行巡逻。点击小车或用「机务车」切换跟随、待命和巡逻。按 G 调整通风、照明、电台、舱门和外壳设备。按 Esc 收起面板。「系统巡检」逐个读取开关状态。<h2>步行探索</h2>按 M 打开甲板导航，可选舱室或环廊巡游。上下层通过中央竖井换层。拖动环顾，使用摇杆或 WASD 行走。Q / E 转向，C 切换人称。按 V 查看飞行员，拖动旋转，滚轮放大。再次按 V 回到原地。靠近棋桌或舱内设备时，按 R 操作。点击门边发光按键可保持单门开启。在前部货梯可升降托盘，登船坡道可切换双向引导灯。进入货舱可打开工具箱，在气闸和逃生舱可启动气密自检。抵达驾驶座后按 B 查看仪表。按 F 自动走向驾驶舱，到达后再按 F 入座。飞行暂停后可离开座位，结束本轮训练。<h2>操纵杆与射击台　T</h2>拖动握把或中央小屏转向。按住任一握把顶端红键或空格开火，松开后自动回弹。飞行中按 T 切换射击台与原视角。在上、下层观察位也可按 T 入座，暂停后选择「离开座位」可回到原观察位。射击台转向独立于船头，拖动握把或用 WASD 转向。点击两侧按键或按 1 至 4 切换脉冲模式、辅助、两倍放大和回中。<h2>飞行指南</h2>按 J 执行短程跃迁，抵达后保留累计击破数、重新生成本波目标。冷却时间为 8 秒。按 B 暂停并查看控制台。点击旋钮、拨杆或按数字 1 至 8 切换设备。驾驶台共 38 个控件。中排按键直接选档，红色 RST 恢复对应侧的默认设置。最下排联动全船设备，最右键测试指示灯。再按 B 继续飞行。按 V 在后排与驾驶舱之间切换，Q / E 左右倾斜，连续射击过热会自动冷却。对准橙色标记的训练无人机，标记变黄时可辅助瞄准。避开陨石和来袭光束，每完成一波可恢复部分护盾。
+<dialog id="manual"><button id="close">×</button><h2>伙伴与藏品　L</h2>在主休息舱选择一位随行伙伴。展柜可以开关光剑照明。点「一起探索」回到甲板，也可以直接登上射击台。<h2>连续入座　T</h2>从首页或步行时按 T，跟随角色攀梯、踏上平台、入座、握杆、拨动开关和训练射击。演示约 17 秒。Enter 提前接管，P 暂停。接管后按 V 切换肩后视角与第一人称，点击「重演」重新观看。<h2>查看细节</h2>拖动旋转完整船体，滚轮缩放，按住右键或 Shift 拖动平移。数字 1 至 6 或「切换机位」查看局部，双击或按 0 恢复全景。H 键隐藏或恢复界面。近景按 Esc 回到角色。<h2>全船系统　G</h2>机务车 K-07 会自行巡逻。点击小车或用「机务车」切换跟随、待命和巡逻。按 G 调整通风、照明、电台、舱门和外壳设备。按 Esc 收起面板。「系统巡检」逐个读取开关状态。<h2>步行探索</h2>按 M 打开甲板导航，可选舱室或环廊巡游。上下层通过中央竖井换层。拖动环顾，使用摇杆或 WASD 行走。Q / E 转向，C 切换人称。按 V 查看飞行员，拖动旋转，滚轮放大。再次按 V 回到原地。靠近棋桌或舱内设备时，按 R 操作。点击门边发光按键可保持单门开启。在前部货梯可升降托盘，登船坡道可切换双向引导灯。进入货舱可打开工具箱，在气闸和逃生舱可启动气密自检。抵达驾驶座后按 B 查看仪表。按 F 自动走向驾驶舱，到达后再按 F 入座。飞行暂停后可离开座位，结束本轮训练。<h2>操纵杆与射击台　T</h2>拖动握把或中央小屏转向。按住任一握把顶端红键或空格开火，松开后自动回弹。飞行中按 T 登上射击台，接管后再按 T 回驾驶位。通过甲板导航选上、下层观察位可直接沿梯入座，暂停后选择「离开座位」可回到原观察位。射击台转向独立于船头，拖动握把或用 WASD 转向。点击两侧按键或按 1 至 4 切换脉冲模式、辅助、两倍放大和回中。<h2>飞行指南</h2>按 J 执行短程跃迁，抵达后保留累计击破数、重新生成本波目标。冷却时间为 8 秒。按 B 暂停并查看控制台。点击旋钮、拨杆或按数字 1 至 8 切换设备。驾驶台共 38 个控件。中排按键直接选档，红色 RST 恢复对应侧的默认设置。最下排联动全船设备，最右键测试指示灯。再按 B 继续飞行。按 V 在后排与驾驶舱之间切换，Q / E 左右倾斜，连续射击过热会自动冷却。对准橙色标记的训练无人机，标记变黄时可辅助瞄准。避开陨石和来袭光束，每完成一波可恢复部分护盾。
 <p>俯仰与转向<b>WASD / 方向键</b></p><p>连续射击<b>空格 / 鼠标左键</b></p><p>加速 / 减速<b>Shift / X</b></p><p>切换视角 / 后排视角<b>C / V</b></p><p>暂停与退出<b>P / Esc</b></p>手机拖动画面控制航向，按住右侧开火键射击。</dialog>
 <style>
 #systems{white-space:nowrap;letter-spacing:.05em;gap:8px;background:#252720ed;color:#ffdb94;border-color:#b79654aa}
@@ -220,4 +272,4 @@ body.inTransit header,body.inTransit .flight,body.inTransit #hud,body.inTransit 
 <div id="checks"><button id="selfCheck">系统巡检</button><button id="shortJump">短程跃迁　J</button></div>
 </aside>
 <div id="radioLog" hidden></div>
-<div id="loading">正在载入千年隼…</div><script type="module" src="game.js?v=9ba688b242e3"></script></html>
+<div id="loading">正在载入千年隼…</div><script type="module" src="game.js?v=6aec62f49328"></script></html>
