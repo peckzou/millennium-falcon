@@ -1,0 +1,134 @@
+[
+  {
+    "id": "BB-8",
+    "name": "BB-8",
+    "dims": [
+      0.5189,
+      0.67,
+      0.5189
+    ],
+    "triangles": 83936,
+    "nodes": 40,
+    "bytes": 952672
+  },
+  {
+    "id": "R2-D2",
+    "name": "R2-D2",
+    "dims": [
+      0.7257,
+      1.085,
+      0.4988
+    ],
+    "triangles": 67076,
+    "nodes": 23,
+    "bytes": 1035972
+  },
+  {
+    "id": "C-3PO",
+    "name": "C-3PO",
+    "dims": [
+      0.7959,
+      1.71,
+      0.424
+    ],
+    "triangles": 58884,
+    "nodes": 24,
+    "bytes": 997224
+  },
+  {
+    "id": "Vader",
+    "name": "达斯·维达 · Darth Vader",
+    "dims": [
+      1.3424,
+      2.03,
+      0.8726
+    ],
+    "triangles": 100500,
+    "nodes": 24,
+    "bytes": 1383576
+  },
+  {
+    "id": "Stormtrooper",
+    "name": "风暴军 · Stormtrooper",
+    "dims": [
+      0.8324,
+      1.85,
+      0.3642
+    ],
+    "triangles": 74388,
+    "nodes": 39,
+    "bytes": 842320
+  },
+  {
+    "id": "Din-Djarin",
+    "name": "曼达洛人 · Din Djarin",
+    "dims": [
+      1.0489,
+      1.8,
+      0.7557
+    ],
+    "triangles": 85448,
+    "nodes": 38,
+    "bytes": 1443740
+  },
+  {
+    "id": "Yoda",
+    "name": "尤达 · Yoda",
+    "dims": [
+      0.5001,
+      0.66,
+      0.2986
+    ],
+    "triangles": 49704,
+    "nodes": 14,
+    "bytes": 822444
+  },
+  {
+    "id": "Grogu",
+    "name": "古古 · Grogu",
+    "dims": [
+      0.4424,
+      0.34,
+      0.1824
+    ],
+    "triangles": 29944,
+    "nodes": 14,
+    "bytes": 292552
+  },
+  {
+    "id": "Hover-Pram",
+    "name": "悬浮舱 · Hover pram",
+    "dims": [
+      0.78,
+      0.6665,
+      0.7464
+    ],
+    "triangles": 17780,
+    "nodes": 3,
+    "bytes": 445356
+  },
+  {
+    "id": "Lightsaber",
+    "name": "光剑 · Lightsaber",
+    "dims": [
+      0.0547,
+      1.225,
+      0.0605
+    ],
+    "triangles": 11144,
+    "nodes": 11,
+    "bytes": 310664
+  },
+  {
+    "id": "X-Wing-T65B",
+    "name": "X 翼 · T-65B",
+    "dims": [
+      11.76,
+      2.4,
+      13.4
+    ],
+    "triangles": 113920,
+    "nodes": 27,
+    "bytes": 1112476
+  }
+]

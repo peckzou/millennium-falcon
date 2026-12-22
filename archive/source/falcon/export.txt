@@ -1,0 +1,33 @@
+import {GLTFExporter} from 'three/addons/exporters/GLTFExporter.js'
+window.exportHull=async(interior=false)=>{
+ const target=new T.Group()
+ const pilot=interior==='pilot',model=pilot?mannequin:interior?hold:ship
+ function copy(parent,source){
+  for(const child of source.children){
+   if(child.isLight||child.isSprite||child===walker||child===navTable||child.userData.control!==undefined)continue
+   let item
+   if(child.isInstancedMesh){
+    const pieces=[],matrix=new T.Matrix4(),color=new T.Color()
+    for(let i=0;i<child.count;i++){
+     child.getMatrixAt(i,matrix);child.getColorAt(i,color)
+     const g=child.geometry.clone().applyMatrix4(matrix),count=g.attributes.position.count,data=new Float32Array(3*count)
+     for(let j=0;j<count;j++)color.toArray(data,j*3)
+     g.setAttribute('color',new T.BufferAttribute(data,3));pieces.push(g)
+    }
+    const mat=child.material.clone();mat.vertexColors=true
+    item=new T.Mesh(mergeGeometries(pieces),mat)
+   }else if(child.isMesh)item=child.clone()
+   else if(child.isGroup){item=new T.Group();copy(item,child);item.position.copy(child.position);item.quaternion.copy(child.quaternion);item.scale.copy(child.scale)}
+   else continue
+   if(child===gear){item.scale.set(1,1,1);item.position.y=0}
+   item.name=child.name||child===flightdeck&&'Cockpit'||(child.material?.isMeshBasicMaterial?'Illuminated controls':'Structure')
+   parent.add(item)
+  }
+ }
+ copy(target,model)
+ target.name=pilot?'Flight crew':interior?'YT-1300 interior study':'YT-1300 · 34.52 m'
+ target.scale.copy(model.scale)
+ const bytes=await new GLTFExporter().parseAsync(target,{binary:true,onlyVisible:false})
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([bytes]));a.download=pilot?'Pilot.glb':interior?'Cabin.glb':'Falcon.glb';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000)
+}

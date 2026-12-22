@@ -1,0 +1,120 @@
+<!DOCTYPE html><html lang="zh-CN"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover"><title>千年隼 · Millennium Falcon</title><link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box;user-select:none;-webkit-tap-highlight-color:transparent}body{margin:0;background:#050c16;color:#f6f8ff;font:14px Arial,"Microsoft Yahei",sans-serif;overflow:hidden;touch-action:none}canvas,main,#overlay,#loading{position:fixed;inset:0;width:100%;height:100%}canvas{cursor:grab}canvas:active{cursor:grabbing}#hud,main{pointer-events:none}main{background:linear-gradient(#0108129c,transparent 21%,transparent 65%,#020912de)}header,footer,.row,.identity,button,#flightbar,.meter{display:flex;align-items:center}header,footer,#flightbar{position:absolute;left:4%;right:4%;justify-content:space-between}header{top:5%}footer{bottom:6%;align-items:end}.row{gap:12px}.identity{gap:15px;letter-spacing:3px;font:700 17px monospace}.identity small{color:#c1c9d5;font:12px sans-serif;letter-spacing:3px;border-left:1px solid #ffffff55;padding-left:15px}
+svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.65;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.identity svg{width:47px;height:39px;color:#ffcb6d;fill:currentColor;stroke:none}
+button{background:#0c15229c;border:1px solid #adc5db55;color:#e8f3ff;pointer-events:auto;height:44px;min-width:44px;justify-content:center;border-radius:8px;cursor:pointer;font:inherit;gap:10px;padding:0 13px;letter-spacing:1px;touch-action:none}
+button:hover{border-color:#ffe09c;color:#ffd889}button:active{transform:scale(.95)}button.primary{background:#ffca65;color:#10121b;border:none;padding:0 26px;font-weight:700}
+button.primary:hover{background:#ffde96}#sound.off{color:#788695}#sound.off path:last-child{display:none}
+#modelActions button{height:55px;padding:0 24px;font-size:16px}h1{font-size:clamp(46px,5.5vw,86px);line-height:1.1;letter-spacing:.08em;margin:0 0 12px;transform:skew(-8deg);font-weight:900}h2{font-size:27px}summary{color:#ffd588;letter-spacing:.29em;font:600 clamp(10px,1vw,15px) monospace;letter-spacing:.27em}
+#hint{position:absolute;bottom:6%;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:9px;color:#bbc8d8;font-size:12px;letter-spacing:1px;white-space:nowrap}
+#hint button{height:33px;min-width:32px;border:none;padding:4px;background:none}
+[hidden],body:not([data-mode=fly]) .flight,body:not([data-mode=model]) .model,body:not([data-mode=hold]) .lounge,body[data-mode=fly] .identity,body[data-mode=fly] #hint{display:none!important}
+#flightbar{bottom:5%}.meter{gap:12px;font:13px monospace;margin-top:8px}.meter i{display:block;width:125px;background:#233547;height:5px}.meter b{display:block;background:#75e8ff;height:100%}#energy{background:#ffc05c}#speed{font:italic bold 35px monospace}#score{font:bold 16px monospace;letter-spacing:2px}
+#overlay,#loading{display:grid;place-content:center;text-align:center;background:#040b17bb;}#report{margin:0 0 30px;color:#92d6ed}
+dialog{color:white;background:#091624fa;border:1px solid #465566;border-radius:16px;padding:26px;width:min(400px,92vw);line-height:1.8}dialog::backdrop{background:#0008}#close{float:right}dialog p{display:flex;justify-content:space-between;color:#b4daf1}dialog b{color:#ffda8b}#touch{display:none}
+@media(pointer:coarse),(max-width:850px){#touch{display:flex;position:absolute;bottom:15%;right:4%;gap:12px}#touch button{height:64px;width:64px;border-radius:50%}#hint{bottom:19%}}
+@media(max-width:850px){button{height:36px;min-width:36px;padding:0 8px}.identity{font-size:14px;gap:7px;letter-spacing:1px}.identity svg{width:34px}.identity small,#full{display:none}.row{gap:6px}#modelActions button{height:46px;padding:0 14px;font-size:14px}#score{font-size:12px;letter-spacing:0}#view{font-size:12px}#speed{font-size:24px}#hint{font-size:11px}.meter i{width:75px}}
+@media(max-width:610px) and (orientation:portrait){footer{flex-direction:column;align-items:start;gap:26px}#hint{bottom:unset;top:15%}#modelActions{width:100%;gap:14px}#modelActions button{flex:1;height:51px}#modelActions .primary{flex:1.3}.flight.row{gap:3px}body[data-mode=fly] #sound{display:none}}
+@media(max-height:500px){header{top:3%}footer{bottom:4%}h1{font-size:36px}#hint{display:none}#touch button{width:52px;height:52px}#touch{bottom:18%}}
+</style>
+<style>
+#lens{position:fixed;right:4%;top:calc(5% + 60px);padding:0 15px;height:36px;font-size:12px;gap:8px}
+#lens span{color:#ffd487}#showUI{display:none;position:fixed;right:3%;top:3%;opacity:0}
+.clean main,.clean #hud,.macro #walkbar,.macro #pad,.macro #walkhint,body:not([data-mode=hold]) #closeName,body[data-mode=hold] #lensName{display:none!important}
+.clean #showUI{display:flex}.clean #showUI:hover{opacity:.85}
+@media(pointer:coarse){.clean #showUI{opacity:.34}}
+@media(max-width:610px){#lens{top:calc(5% + 45px)}#hint{display:none}body[data-mode=fly] #clean{display:none}}
+@media(min-width:1100px) and (max-width:1250px){#walkhint{display:none}}
+.detail h1,.detail summary,.detail #hint{display:none}
+.detail #modelActions{margin-left:auto}
+@media(max-width:990px){#hint{display:none}}
+#section{position:absolute;top:calc(5% + 60px);left:4%;height:36px;font-size:13px}
+.section main{background:linear-gradient(#0e0e1088,transparent 18%,transparent 78%,#09090ac9)}
+.section button:not(.primary){background:#191919b0;color:#eeeae0;border-color:#fff3}
+.section button:hover{border-color:#f9cd80}
+.section #hint{display:none}
+.section header{top:3.5%}.section footer{bottom:4%}
+.section h1{font-size:clamp(30px,3.32vw,66px);letter-spacing:.12em;transform:none}
+@media(max-width:740px){#section{top:calc(5% + 45px)}}
+#captions,#leaderLines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#leaderLines{stroke:#eee9dbbf;stroke-width:1px;filter:drop-shadow(0 1px 1px #161619)}
+#leaderLines circle{fill:#302a24;stroke:#ffe8ba;stroke-width:1.4}
+.section #captions button{background:transparent;border:none;position:absolute;transform:translate(-50%,-50%);height:34px;padding:0 3px;font-size:clamp(12px,1.02vw,16px);letter-spacing:1.5px;white-space:nowrap;gap:7px;color:#ede8dc;text-shadow:1px 1px 2px #18191c}
+#captions b{color:#f7c57c;font:11px monospace}
+.section #captions button:hover{color:#ffcf85}
+#captionToggle,#overview{position:absolute;left:calc(4% + 95px);top:calc(5% + 60px);font-size:13px;height:36px}
+body:not(.section) .study,.detail #captionToggle,body:not(.detail) #overview,body:not(.detail) #visit,.detail #captions{display:none!important}
+#visit{height:38px;position:absolute;bottom:5%;left:4%;font-size:14px}
+@media(max-width:989px),(max-height:654px){#captionToggle{display:none}}
+@media(max-width:740px){#overview{top:calc(5% + 45px);left:calc(4% + 84px)}}
+@media(max-width:610px){#visit{bottom:calc(6% + 62px)}.section #lens{padding:0 7px;font-size:11px;gap:3px}.section.detail #lens svg{display:none}#section,#overview{padding:0 7px;font-size:12px}#overview{left:calc(4% + 76px)}}
+</style><canvas id="hud"></canvas>
+<button id="showUI">显示界面</button><main>
+<div class="study" id="captions" hidden><svg id="leaderLines" aria-hidden="true"></svg></div>
+<button class="study" id="captionToggle">隐藏标注</button><button class="study" id="overview">全船剖视</button>
+<button class="study" id="visit">步行前往 ↗</button>
+<button class="model" id="section">完整外壳</button>
+<button class="lounge" id="deckOpen"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 1v6m0 10v6M1 12h6m10 0h6"/></svg>甲板导航　M</button>
+<button id="lens" title="切换细节机位"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6M7 10h6M10 7v6"/></svg><span id="lensName">整船</span><span id="closeName">角色跟随</span>　切换机位</button>
+<header>
+<div class="identity"><svg viewBox="0 0 52 40"><path d="M2 35 20 4h8L10 35zm13 0L30 9l4 7-11 19zm13 0 8-14 8 14z"/></svg>YT-1300 <small>科雷利亚轻型货船</small></div>
+<div class="flight" id="score"></div>
+<div class="row">
+<button class="flight" id="view">驾驶舱</button><button class="flight" id="pause" title="暂停">Ⅱ</button>
+<button class="lounge" id="home">返回船体</button><button id="clean" title="隐藏界面 H"><svg viewBox="0 0 24 24"><path d="M2 12Q12-2 22 12Q12 26 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button><button id="sound" title="音效"><svg viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3Z"/><path d="M16 8q4 4 0 8m3-11q7 7 0 14"/></svg></button>
+<button id="help" title="操作指南"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4.5 2.6Q12 12 12 14m0 2.5v.1"/></svg></button>
+<button id="full" title="全屏"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
+</div></header>
+<footer class="model"><div><h1>千年隼</h1><summary>MILLENNIUM FALCON</summary></div>
+<div class="row" id="modelActions"><button id="room">步行探索</button><button class="primary" id="fly">开始驾驶 <svg viewBox="0 0 24 24"><path d="m5 5 7 7-7 7m8-14 7 7-7 7"/></svg></button></div></footer>
+<style>
+#walkbar{position:absolute;left:4%;right:4%;bottom:5%;display:flex;justify-content:space-between;align-items:end}
+#walkbar small{color:#ffc968;letter-spacing:3px;font:bold 11px monospace}
+#place{font-size:26px;margin:6px 0 0;font-weight:bold;letter-spacing:2px}
+#pad{display:grid;place-items:center;position:absolute;left:5%;bottom:21%;width:116px;height:116px;border:1px solid #fdedc989;border-radius:50%;background:#07101c60;pointer-events:auto;touch-action:none;cursor:move;box-shadow:inset 0 0 0 9px #ffe0b612;backdrop-filter:blur(4px)}
+#pad i{border-radius:50%;background:#ffda93;width:38%;height:38%;box-shadow:0 0 12px #0a0f19a8}
+#walkhint{position:absolute;top:6%;left:50%;transform:translateX(-50%);color:#eef3fecc;font-size:13px;letter-spacing:1px;background:#0e1624aa;padding:11px 15px;border-radius:8px}
+body[data-mode=hold] #hint{display:none}body[data-mode=hold] main{background:linear-gradient(#040a16a8,transparent 21%,transparent 70%,#030914c9)}
+#desk{margin:12px auto 0;width:100%}
+@media(max-width:1100px){#walkhint{display:none}}
+@media(max-width:760px){body[data-mode=hold] .identity{display:none}body[data-mode=hold] header{justify-content:flex-end}#walkbar .row{flex-wrap:wrap;justify-content:flex-end;max-width:60%}#walkbar button{font-size:12px;padding:0 9px}#place{font-size:19px}#pad{width:93px;height:93px;bottom:26%}#walkbar small{font-size:10px;letter-spacing:.3px}}
+@media(max-height:490px){#pad{bottom:10%;height:78px;width:78px}#walkbar>div:first-child{display:none}#walkbar{justify-content:flex-end}}
+</style>
+<div class="lounge" id="walkbar"><div><small id="routeInfo">DECK　/　01</small><div id="place">主休息舱</div></div><div class="row"><button id="back" hidden>返回休息舱</button><button id="pov">第一人称</button><button class="primary" id="go">前往驾驶舱</button></div></div>
+<div id="pad" class="lounge"><i></i></div><div id="walkhint" class="lounge">WASD 行走　·　M 甲板图　·　C 切换视角</div>
+<div id="hint"><button title="重置视角" id="reset"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg></button>拖动旋转　·　滚轮或双指缩放</div>
+<div id="flightbar" class="flight"><div><div class="meter">护盾<i><b id="health"></b></i></div><div class="meter">推进<i><b id="energy"></b></i></div></div><div><span id="speed"></span> m/s</div></div>
+<div class="flight" id="touch"><button id="boost">加速</button><button id="fire" class="primary">开火</button></div>
+</main>
+<div id="overlay" hidden><h2 id="result"></h2><div id="report"></div><div class="row"><button id="exit">返回船体</button><button id="resume" class="primary">继续飞行</button></div><button id="desk">离开座位 · 步行探索</button></div>
+<style>
+#deckFlash{position:fixed;inset:0;background:#08121a;pointer-events:none;opacity:0}
+#deckOpen{position:absolute;top:calc(5% + 60px);left:4%;height:36px;background:#081827cf;letter-spacing:1px;font-size:13px}
+#deckMap{width:min(980px,94vw);max-width:none;max-height:92dvh;overflow:auto;background:#081421f5;border:1px solid #6db0c96b;padding:24px;color:#edf6ff;border-radius:14px}
+#deckMap::backdrop{background:#02080fd9}
+#deckMap h2{font-size:24px;margin:0}
+#deckMap h2 span{font:12px monospace;letter-spacing:2px;color:#f4c578}
+#deckClose{float:right}
+#deckLayout{display:grid;grid-template-columns:1.16fr 1fr;gap:16px;align-items:center}
+#deckChart{position:static;width:100%;height:auto;cursor:pointer;pointer-events:auto}
+#places{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+#places button{border-color:#64829750;justify-content:start;height:37px;padding:0 9px;font-size:13px;letter-spacing:0;white-space:nowrap;background:#132434}
+#places button:hover,#places button.here{background:#573f22;color:#ffd081;border-color:#dca85f}
+#places small{color:#97cddd;display:inline-block;width:18px;font:13px monospace}
+#places button:last-child{grid-column:1/-1;justify-content:center;background:#ffd284;color:#181815;font-weight:bold}
+#places button:last-child small{color:#28221e;font:19px sans-serif}
+#here{color:#ffce7a}
+#deckMap p{font:13px/1.7 system-ui;color:#acc5db;margin:6px 0 12px;display:block}
+@media(min-width:741px) and (max-height:680px){#deckMap{padding:12px 18px}#deckChart{max-height:calc(91dvh - 92px);width:auto;max-width:100%;margin:auto}#places{gap:3px}#places button{height:clamp(28px,calc((91dvh - 127px) / 11),37px)}#deckMap p{margin:3px 0 7px}#deckMap h2{font-size:19px}#deckClose{height:30px}}
+@media(max-width:740px){#deckLayout{display:block}#deckMap{padding:14px}#deckChart{display:block;max-width:340px;margin:auto}#deckOpen{height:36px;top:calc(5% + 45px)}#places button{height:40px;font-size:12px;gap:4px}#deckMap h2 span{display:none}}
+@media(max-height:510px){#deckOpen{top:calc(3% + 45px)}}
+</style>
+<div id="deckFlash"></div>
+<dialog id="deckMap"><button id="deckClose" aria-label="关闭甲板图">×</button><h2>甲板导航　<span>YT-1300　/　DECK PLAN</span></h2>
+<p>当前位置　<strong id="here"></strong>　·　选择区域自动行走，移动或拖动画面即可接管。</p>
+<div id="deckLayout"><canvas id="deckChart" width="720" height="720"></canvas><div id="places"></div></div>
+</dialog>
+<dialog id="manual"><button id="close">×</button><h2>查看细节</h2>按 V 切换剖面和完整外壳。点击剖视标注或按数字 1 至 6 查看局部，双击或按 0 恢复全景。剖视时按住右键平移，滚轮缩放。点「切换机位」轮流查看船壳和舱内近景。H 键隐藏或恢复界面。近景按 Esc 回到角色。<h2>步行探索</h2>按 M 打开甲板导航，可选舱室或环廊巡游。上下层通过中央竖井换层。拖动环顾，使用摇杆或 WASD 行走。Q / E 转向，C 切换人称。按 F 自动走向驾驶舱，到达后再按 F 入座。飞行暂停后可离开座位，结束本轮训练。<h2>飞行指南</h2>对准橙色标记的训练无人机，标记变黄时可辅助瞄准。避开陨石和来袭光束，每完成一波可恢复部分护盾。
+<p>俯仰与转向<b>WASD / 方向键</b></p><p>连续射击<b>空格 / 鼠标左键</b></p><p>加速 / 减速<b>Shift / X</b></p><p>切换驾驶舱<b>C</b></p><p>暂停与退出<b>P / Esc</b></p>手机拖动画面控制航向，按住右侧开火键射击。</dialog>
+<div id="loading">正在载入千年隼…</div><script type="module" src="game.js"></script></html>
