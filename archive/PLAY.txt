@@ -1,0 +1,31 @@
+BEACON RUN    /    灯塔航线
+Open Beacon-Crew.html in a WebGL browser. The offline edition is for this ride only.
+The full park and the separate starboard boarding experience are available on the website.
+
+Move with WASD, or use the left thumbstick. Drag to look around.
+Select a name or press E near a crewmate. Open Crew for a full list and quick combat.
+Choose Cockpit or press Enter to walk to the forward station.
+Fly with the left stick. Push to accelerate and pull back for reverse. Hold the right stick to aim and fire.
+On a keyboard, use Shift and Z for thrust, WASD for flight, arrows to aim, Space to fire, H to jump and C to change views.
+Recruit Slate or Luma to call support with F. Intercept the gold pursuer yourself before each distress timer expires.
+
+解压后，用支持 WebGL 的浏览器打开 Beacon-Crew.html。离线版只供本航线游玩，完整乐园及右舷登船体验请在线访问。
+用 WASD 或左摇杆行走，拖动环顾。点角色名、打开船员表，或靠近按 E 会合。选「去驾驶舱」或按回车自动走过去。
+左杆前推加速、后拉倒飞，右杆按住瞄准开火。键盘 Shift 和 Z 控制推力，WASD 飞行，方向键瞄准，空格开火，H 跃迁，C 切换视角。
+招募斯雷特或露玛后按 F 呼叫支援。三艘货船会依次求援，你需要在倒计时内亲自截住金框追兵。
+
+The eight crew and the playable pilot are original characters. Their independent GLB files use rigid joints, Y up and +Z forward.
+With Node and three@0.180.0 installed, run node build.mjs from the model pack to regenerate the files in Models/.
+
+If the browser blocks file URLs, you can serve the extracted folder on the loopback interface.
+如果浏览器禁用了本地文件，可以在解压目录运行以下命令
+python3 -m http.server 8100 --bind 127.0.0.1
+http://127.0.0.1:8100/Beacon-Crew.html?lang=zh
+
+Rig notes
+Each actor has five playable clips in its GLB. Use one AnimationMixer per actor.
+Idle, Walk, Signal, Action, Pilot. These are rigid transform hierarchies.
+ArmR/ArmL and ElbowR/ElbowL control gestures. The hand sockets are GripR and GripL.
+Bit has articulated tracks. Coil uses six leg pivots. The canopy, saber blade and foil hinges
+are separate named nodes. The ride drives those from the mission state.
+Vertex colors are linear. UV.x stores metalness and UV.y is the lamp mask.
