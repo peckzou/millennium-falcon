@@ -1,5 +1,7 @@
 # Millennium Falcon · Orbital Fleet
 
+[Project archive](https://peckzou.github.io/millennium-falcon/archive/) · [中文作品目录](https://peckzou.github.io/millennium-falcon/archive/?lang=zh) · [Offline files](archive/downloads/) · [Models](archive/models/) · [SHA-256](archive/SHA256SUMS.txt)
+
 [Fly](https://peckzou.github.io/millennium-falcon/?view=flight) · [Chase camera](https://peckzou.github.io/millennium-falcon/?view=flight&camera=chase) · [Explore](https://peckzou.github.io/millennium-falcon/) · [中文驾驶](https://peckzou.github.io/millennium-falcon/?view=flight&lang=zh)
 
 English is the default. Select **中文** or **EN** to switch without restarting. If browser storage is available, the game remembers your choice. Use `?lang=en` or `?lang=zh` to open a specific language.
